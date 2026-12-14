@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة العقرب السندال | مبادئ المحاسبة المالية — الفرقة الأولى</title>
+  <!-- خطوط عربية فاخرة (Cairo, Tajawal, Amiri) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            tajawal: ['Tajawal', 'sans-serif'],
+            amiri: ['Amiri', 'serif'],
+          },
+          colors: {
+            royalBlack: '#090709',
+            obsidian: '#110d10',
+            charcoalCard: '#171115',
+            burgundyDark: '#2d0a14',
+            burgundyDeep: '#450e1f',
+            burgundyAccent: '#9e2a47',
+            champagne: '#d4a373',
+            goldSoft: '#e6be8a',
+            sandLight: '#f3e9e4',
+            mutedSand: '#bfa9a3',
+          },
+          boxShadow: {
+            luxury: '0 20px 50px -12px rgba(0, 0, 0, 0.85), 0 0 24px rgba(158, 42, 71, 0.16)',
+            goldGlow: '0 0 22px rgba(212, 175, 55, 0.24)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+    }
+    body {
+      background: radial-gradient(circle at 15% 10%, #3a0c18 0%, #110d10 42%, #09080a 100%);
+      color: #f3e9e4;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* شريط تمرير فاخر متناسق مع الهوية البرجندية والذهبية */
+    ::-webkit-scrollbar {
+      width: 9px;
+      height: 9px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090709;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #5c1328, #9e2a47);
+      border-radius: 9999px;
+      border: 1px solid rgba(212, 163, 115, 0.3);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(180deg, #9e2a47, #d4a373);
+    }
+
+    /* حركة الجزيئات والشرارات البرجندية والذهبية المتساقطة */
+    @keyframes sparkleFall {
+      0% {
+        transform: translate3d(0, -10vh, 0) rotate(0deg) scale(0.7);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.75;
+      }
+      85% {
+        opacity: 0.55;
+      }
+      100% {
+        transform: translate3d(-28px, 108vh, 0) rotate(220deg) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    .sparkle-dot {
+      position: fixed;
+      top: -12vh;
+      pointer-events: none;
+      z-index: 1;
+      border-radius: 9999px;
+      animation-name: sparkleFall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+      will-change: transform, opacity;
+    }
+
+    /* تأثيرات البطاقات الفاخرة */
+    .luxury-card {
+      background: linear-gradient(160deg, rgba(28, 13, 19, 0.92) 0%, rgba(15, 11, 14, 0.96) 100%);
+      border: 1px solid rgba(212, 163, 115, 0.18);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.28s ease,
+                  box-shadow 0.28s ease;
+    }
+    .luxury-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(212, 163, 115, 0.55);
+      box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.9), 0 0 24px rgba(158, 42, 71, 0.28);
+    }
+
+    .glass-nav {
+      background: rgba(9, 7, 9, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(212, 163, 115, 0.2);
+    }
+
+    /* تنسيق المودال */
+    .modal-backdrop {
+      background: rgba(5, 3, 5, 0.85);
+      backdrop-filter: blur(8px);
+    }
+  </style>
+</head>
+<body class="selection:bg-burgundyAccent selection:text-sandLight">
+
+  <!-- حاوية الشرارات والجزيئات الخفيفة في الخلفية -->
+  <div id="sparklesContainer" aria-hidden="true"></div>
+
+  <!-- رسالة إشعار خفيفة (Toast) للنسخ والتحديثات دون استخدام alert -->
+  <div
+    id="toastBanner"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 left-5 z-50 hidden px-4 py-3 rounded-2xl bg-charcoalCard border border-champagne/50 text-goldSoft text-xs sm:text-sm font-extrabold shadow-luxury"
+  ></div>
+
+  <!-- الشريط العلوي (Header) -->
+  <header class="glass-nav sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+
+        <!-- شعار واسم المنصة (شعار هندسي/طباعي بدون أي صور) -->
+        <a href="#top" class="flex items-center gap-3.5 group focus:outline-none">
+          <div class="relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl p-0.5 bg-gradient-to-br from-champagne via-burgundyAccent to-burgundyDeep shadow-goldGlow flex-shrink-0 transition-transform duration-300 group-hover:scale-105">
+            <div class="w-full h-full rounded-[14px] bg-gradient-to-br from-royalBlack via-burgundyDark to-royalBlack flex flex-col items-center justify-center border border-champagne/40">
+              <svg viewBox="0 0 64 64" class="w-8 h-8 sm:w-9 sm:h-9 text-champagne" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="32,6 54,19 54,45 32,58 10,45 10,19" class="stroke-champagne/60" stroke-width="1.6" />
+                <path d="M22 36 C22 26, 30 22, 36 25 C41 27, 43 22, 40 18 C38 15, 42 12, 45 15" />
+                <path d="M22 36 L16 32 M22 38 L15 39 M31 36 L34 44 M37 35 L42 42" />
+                <circle cx="22" cy="36" r="2.2" fill="currentColor" />
+              </svg>
+              <span class="text-[9px] font-black tracking-wider text-goldSoft leading-none mt-0.5">السندال</span>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-xl sm:text-2xl font-extrabold tracking-wide bg-gradient-to-l from-goldSoft via-champagne to-sandLight bg-clip-text text-transparent">
+                منصة العقرب السندال
+              </h1>
+              <span class="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-burgundyDeep/90 text-goldSoft border border-champagne/30">
+                الفرقة الأولى
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-mutedSand font-medium mt-0.5">
+              منصة المحاسبة المالية — الفرقة الأولى • مبادئ المحاسبة المالية
+            </p>
+          </div>
+        </a>
+
+        <!-- روابط التنقل السريع بين الأقسام -->
+        <nav class="flex items-center gap-1.5 sm:gap-2.5 overflow-x-auto pb-1 sm:pb-0" aria-label="الأقسام الرئيسية">
+          <button
+            type="button"
+            onclick="navigateToSection('summaries-section')"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-sandLight hover:text-goldSoft hover:bg-burgundyDeep/60 border border-transparent hover:border-champagne/30 transition whitespace-nowrap"
+          >
+            الملخصات
+          </button>
+          <button
+            type="button"
+            onclick="navigateToSection('questions-section')"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-sandLight hover:text-goldSoft hover:bg-burgundyDeep/60 border border-transparent hover:border-champagne/30 transition whitespace-nowrap"
+          >
+            بنك الأسئلة
+          </button>
+          <button
+            type="button"
+            onclick="navigateToSection('focus-section')"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-sandLight hover:text-goldSoft hover:bg-burgundyDeep/60 border border-transparent hover:border-champagne/30 transition whitespace-nowrap"
+          >
+            أهم الأجزاء
+          </button>
+          <a
+            href="#contact-footer"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-l from-burgundyAccent to-burgundyDeep text-goldSoft border border-champagne/40 hover:border-champagne transition whitespace-nowrap"
+          >
+            التواصل
+          </a>
+        </nav>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main id="top" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 space-y-20">
+
+    <!-- قسم الترحيب والتعريف بالمنصة (Hero) بدون مربع الشعار الأوسط -->
+    <section class="relative rounded-3xl overflow-hidden luxury-card p-6 sm:p-10 lg:p-12 shadow-luxury">
+      <div class="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-burgundyAccent/20 blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-champagne/10 blur-3xl pointer-events-none"></div>
+
+      <div class="relative space-y-5">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-burgundyDeep/80 border border-champagne/35 text-goldSoft text-xs sm:text-sm font-bold">
+          <span class="w-2 h-2 rounded-full bg-champagne animate-pulse"></span>
+          منصة تعليمية تفاعلية متكاملة — الفرقة الأولى
+        </div>
+
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight text-sandLight">
+          منصة العقرب السندال — المحاسبة المالية
+          <span class="block mt-1.5 text-xl sm:text-2xl lg:text-3xl font-bold bg-gradient-to-l from-champagne via-goldSoft to-burgundyAccent bg-clip-text text-transparent">
+            مبادئ المحاسبة المالية للفرقة الأولى بأسلوب تفاعلي منظم
+          </span>
+        </h2>
+
+        <p class="text-mutedSand text-sm sm:text-base lg:text-lg leading-relaxed max-w-3xl">
+          مرحباً بك في <strong class="text-sandLight">منصة العقرب السندال</strong> المخصصة لمقرر <strong class="text-goldSoft">مبادئ المحاسبة المالية — الفرقة الأولى</strong>، حيث تجمع بين ملخصات الفصول المنظمة، وأهم النقاط والأشكال التطبيقية للامتحان، وبنك أسئلة تفاعلي يضم 100 سؤال محلول ومعلّل بالكامل.
+        </p>
+
+        <!-- أزرار الانتقال للأقسام الثلاثة -->
+        <div class="flex flex-wrap gap-3 pt-2">
+          <button
+            type="button"
+            onclick="navigateToSection('summaries-section')"
+            class="px-5 py-3 rounded-2xl bg-gradient-to-l from-burgundyAccent via-burgundyDeep to-burgundyDark text-sandLight font-bold text-sm sm:text-base border border-champagne/45 hover:border-champagne shadow-goldGlow transition transform hover:-translate-y-0.5"
+          >
+            استعراض الملخصات (8 فصول)
+          </button>
+          <button
+            type="button"
+            onclick="navigateToSection('questions-section')"
+            class="px-5 py-3 rounded-2xl bg-gradient-to-l from-champagne to-goldSoft text-royalBlack font-extrabold text-sm sm:text-base hover:brightness-105 transition transform hover:-translate-y-0.5"
+          >
+            بدء التدريب في بنك الأسئلة (100 سؤال)
+          </button>
+          <button
+            type="button"
+            onclick="navigateToSection('focus-section')"
+            class="px-5 py-3 rounded-2xl bg-obsidian/90 text-goldSoft font-bold text-sm sm:text-base border border-champagne/30 hover:border-champagne/70 hover:bg-burgundyDeep/40 transition"
+          >
+            أهم أجزاء الامتحان والأشكال
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- القسم الأول: قسم الملخصات (Summaries)                                   -->
+    <!-- ===================================================================== -->
+    <section id="summaries-section" class="space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-champagne/20 pb-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-champagne bg-burgundyDeep/70 px-3 py-1 rounded-full border border-champagne/25">
+            القسم الأول
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black text-sandLight mt-2">
+            قسم الملخصات
+          </h2>
+          <p class="text-sm sm:text-base text-mutedSand mt-1">
+            ملخص شامل لجميع فصول ملف مبادئ المحاسبة المالية — اضغط على أي بطاقة لفتح التفاصيل الكاملة أو ابحث في الملخصات.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <input
+            type="text"
+            id="summarySearchInput"
+            oninput="handleSummarySearch(this.value)"
+            placeholder="ابحث في الملخصات (مثال: الاستحقاق، اليومية، الفروض)..."
+            class="w-full sm:w-72 rounded-xl bg-royalBlack/90 border border-champagne/30 focus:border-champagne text-sandLight placeholder-mutedSand/70 px-3.5 py-2 text-xs sm:text-sm focus:outline-none transition"
+          />
+          <button
+            type="button"
+            onclick="expandAllSummariesModal()"
+            class="px-3.5 py-2 rounded-xl bg-burgundyDeep/85 hover:bg-burgundyAccent text-goldSoft border border-champagne/30 text-xs sm:text-sm font-bold transition whitespace-nowrap"
+          >
+            عرض الدليل الشامل
+          </button>
+        </div>
+      </div>
+
+      <div id="summariesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- تُحقن بطاقات الملخصات عبر JavaScript -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- القسم الثاني: قسم بنك الأسئلة (Question Bank)                         -->
+    <!-- ===================================================================== -->
+    <section id="questions-section" class="space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-champagne/20 pb-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-champagne bg-burgundyDeep/70 px-3 py-1 rounded-full border border-champagne/25">
+            القسم الثاني
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black text-sandLight mt-2">
+            قسم بنك الأسئلة التفاعلي (100 سؤال)
+          </h2>
+          <p class="text-sm sm:text-base text-mutedSand mt-1">
+            50 سؤال صح وخطأ + 50 سؤال اختيار من متعدد مع إظهار الحل والتعليل وحساب الدرجة الفورية والنسبة المئوية.
+          </p>
+        </div>
+
+        <!-- عداد الإجابات والتقدم والنسبة المئوية -->
+        <div class="flex flex-wrap items-center gap-3 bg-obsidian/90 px-4 py-2.5 rounded-2xl border border-champagne/25">
+          <div class="text-xs sm:text-sm">
+            <span class="text-mutedSand">المُجاب عليها:</span>
+            <strong id="answeredCountBadge" class="text-goldSoft font-extrabold mx-1">0</strong>
+            <span class="text-mutedSand">/</span>
+            <span id="totalQuestionsBadge" class="text-sandLight font-bold">100</span>
+          </div>
+          <span class="text-champagne/30">|</span>
+          <div class="text-xs sm:text-sm">
+            <span class="text-mutedSand">النتيجة:</span>
+            <strong id="scoreBadge" class="text-emerald-400 font-extrabold mx-1">0 / 0</strong>
+            <span id="percentageBadge" class="px-2 py-0.5 rounded-md bg-burgundyDeep text-goldSoft text-xs font-black">0%</span>
+          </div>
+          <button
+            type="button"
+            onclick="toggleAllExplanations()"
+            class="text-xs px-3 py-1 rounded-lg bg-burgundyDeep/80 hover:bg-burgundyAccent text-goldSoft border border-champagne/30 font-bold transition"
+          >
+            إظهار/إخفاء الحلول
+          </button>
+          <button
+            type="button"
+            onclick="resetQuizProgress()"
+            class="text-xs px-3 py-1 rounded-lg bg-burgundyDeep hover:bg-burgundyAccent text-sandLight border border-champagne/30 transition"
+          >
+            إعادة ضبط
+          </button>
+        </div>
+      </div>
+
+      <!-- شريط التصفية والبحث والتنقل -->
+      <div class="luxury-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <!-- أزرار تصفية نوع السؤال -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              id="filter-all"
+              onclick="setQuestionFilter('all')"
+              class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-gradient-to-l from-champagne to-goldSoft text-royalBlack"
+            >
+              الكل (100)
+            </button>
+            <button
+              type="button"
+              id="filter-tf"
+              onclick="setQuestionFilter('tf')"
+              class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-royalBlack/80 text-sandLight border border-champagne/25 hover:border-champagne/60"
+            >
+              صح وخطأ (50)
+            </button>
+            <button
+              type="button"
+              id="filter-mcq"
+              onclick="setQuestionFilter('mcq')"
+              class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-royalBlack/80 text-sandLight border border-champagne/25 hover:border-champagne/60"
+            >
+              اختيار من متعدد (50)
+            </button>
+          </div>
+
+          <!-- حقل البحث في الأسئلة -->
+          <div class="relative w-full lg:w-80">
+            <input
+              type="text"
+              id="questionSearchInput"
+              oninput="handleQuestionSearch(this.value)"
+              placeholder="ابحث بكلمة مفتاحية (مثال: الجرد، الإهلاك، باشيلو)..."
+              class="w-full rounded-xl bg-royalBlack/90 border border-champagne/30 focus:border-champagne text-sandLight placeholder-mutedSand/70 px-4 py-2.5 text-sm focus:outline-none transition"
+            />
+          </div>
+        </div>
+
+        <!-- شريط التنقل السريع (السابق / التالي / رقم السؤال) -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-champagne/15">
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              onclick="stepQuestionIndex(-1)"
+              class="px-4 py-2 rounded-xl bg-burgundyDeep/80 hover:bg-burgundyAccent text-sandLight text-xs sm:text-sm font-bold border border-champagne/30 transition"
+            >
+              ← السؤال السابق
+            </button>
+            <button
+              type="button"
+              onclick="stepQuestionIndex(1)"
+              class="px-4 py-2 rounded-xl bg-burgundyDeep/80 hover:bg-burgundyAccent text-sandLight text-xs sm:text-sm font-bold border border-champagne/30 transition"
+            >
+              السؤال التالي →
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2 text-xs sm:text-sm text-mutedSand">
+            <span>الانتقال السريع إلى سؤال رقم:</span>
+            <select
+              id="quickJumpSelect"
+              onchange="jumpToQuestionById(Number(this.value))"
+              class="rounded-lg bg-royalBlack border border-champagne/30 text-goldSoft px-2.5 py-1.5 text-xs sm:text-sm font-bold focus:outline-none focus:border-champagne"
+            >
+              <!-- يُملأ عبر JS -->
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- عرض الأسئلة التفاعلية -->
+      <div id="questionsListContainer" class="space-y-4">
+        <!-- تُحقن الأسئلة عبر JavaScript -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- القسم الثالث: قسم أهم الأجزاء والأشكال التطبيقية (Focus & Diagrams)   -->
+    <!-- ===================================================================== -->
+    <section id="focus-section" class="space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-champagne/20 pb-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-champagne bg-burgundyDeep/70 px-3 py-1 rounded-full border border-champagne/25">
+            القسم الثالث
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black text-sandLight mt-2">
+            أهم الأجزاء والأشكال التطبيقية للامتحان
+          </h2>
+          <p class="text-sm sm:text-base text-mutedSand mt-1">
+            اضغط على أي محور أو شكل تطبيقي لعرض الشرح الكامل والجدول التوضيحي والمثال العملي.
+          </p>
+        </div>
+      </div>
+
+      <div id="focusGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- تُحقن بطاقات أهم الأجزاء عبر JavaScript -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- الفوتر (التواصل)                                                      -->
+  <!-- ===================================================================== -->
+  <footer id="contact-footer" class="relative z-10 border-t border-champagne/25 bg-royalBlack/95 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+        <!-- تعريف المنصة في الفوتر -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-burgundyDark to-royalBlack flex items-center justify-center border border-champagne/40 flex-shrink-0">
+              <span class="text-xs font-black text-goldSoft">السندال</span>
+            </div>
+            <div>
+              <h3 class="text-lg font-extrabold text-goldSoft">منصة العقرب السندال</h3>
+              <p class="text-xs text-mutedSand">المحاسبة المالية — الفرقة الأولى</p>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-mutedSand leading-relaxed max-w-md">
+            منصة تفاعلية لطلاب الفرقة الأولى في مقرر مبادئ المحاسبة المالية؛ تضم الملخصات وبنك الأسئلة وأهم الأجزاء والأشكال التطبيقية.
+          </p>
+        </div>
+
+        <!-- روابط التواصل المباشر -->
+        <div class="space-y-3 md:text-left">
+          <div class="text-sm font-extrabold text-goldSoft md:text-right">تواصل معنا مباشرة</div>
+          <div class="flex flex-wrap gap-3 md:justify-end">
+            <!-- واتساب -->
+            <a
+              href="https://wa.me/201117632401"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-burgundyDark/90 hover:bg-burgundyDeep text-sandLight border border-champagne/35 hover:border-champagne text-xs sm:text-sm font-bold transition"
+            >
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              <span>واتساب: +201117632401</span>
+            </a>
+
+            <button
+              type="button"
+              onclick="copyPhoneNumber('+201117632401')"
+              class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-royalBlack/90 hover:bg-burgundyDeep text-goldSoft border border-champagne/30 hover:border-champagne text-xs font-bold transition"
+              title="نسخ رقم الواتساب"
+            >
+              <span>نسخ الرقم</span>
+            </button>
+
+            <!-- فيسبوك -->
+            <a
+              href="https://www.facebook.com/ABN.1.SAYED?mibextid=ZbWKwL"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-burgundyDark/90 hover:bg-burgundyDeep text-sandLight border border-champagne/35 hover:border-champagne text-xs sm:text-sm font-bold transition"
+            >
+              <span class="w-2.5 h-2.5 rounded-full bg-champagne"></span>
+              <span>فيسبوك</span>
+            </a>
+
+            <!-- إنستغرام -->
+            <a
+              href="https://www.instagram.com/xx__abn_sayed__xx?knvt=MWo3eWc2dHB3cG11eg=="
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-burgundyDark/90 hover:bg-burgundyDeep text-sandLight border border-champagne/35 hover:border-champagne text-xs sm:text-sm font-bold transition"
+            >
+              <span class="w-2.5 h-2.5 rounded-full bg-burgundyAccent"></span>
+              <span>إنستغرام</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-champagne/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-mutedSand">
+        <div>جميع الحقوق محفوظة © <span class="text-goldSoft font-bold">منصة العقرب السندال</span></div>
+        <div>مبادئ المحاسبة المالية • الفرقة الأولى</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- نافذة التفاصيل المنبثقة (Modal) للملخصات وأهم الأجزاء                -->
+  <!-- ===================================================================== -->
+  <div
+    id="detailModal"
+    class="fixed inset-0 z-50 hidden modal-backdrop items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="relative w-full max-w-3xl max-h-[88vh] overflow-y-auto rounded-3xl bg-gradient-to-b from-charcoalCard to-royalBlack border border-champagne/40 shadow-luxury p-6 sm:p-8 text-sandLight">
+      <div class="flex items-start justify-between gap-4 border-b border-champagne/20 pb-4">
+        <div>
+          <span id="modalBadge" class="inline-block text-xs font-extrabold px-3 py-1 rounded-full bg-burgundyDeep text-goldSoft border border-champagne/30 mb-2"></span>
+          <h3 id="modalTitle" class="text-xl sm:text-2xl font-black text-sandLight"></h3>
+          <p id="modalSubtitle" class="text-xs sm:text-sm text-mutedSand mt-1"></p>
+        </div>
+        <button
+          type="button"
+          onclick="closeDetailModal()"
+          aria-label="إغلاق النافذة"
+          class="w-10 h-10 rounded-xl bg-burgundyDeep/80 hover:bg-burgundyAccent text-goldSoft font-bold text-lg flex items-center justify-center border border-champagne/30 transition flex-shrink-0"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div id="modalBody" class="mt-5 space-y-4 text-sm sm:text-base leading-relaxed">
+        <!-- يُحقن محتوى التفاصيل ديناميكياً -->
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-champagne/15 flex justify-end">
+        <button
+          type="button"
+          onclick="closeDetailModal()"
+          class="px-5 py-2.5 rounded-xl bg-gradient-to-l from-champagne to-goldSoft text-royalBlack font-extrabold text-sm hover:brightness-105 transition"
+        >
+          إغلاق
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- بيانات المنصة والمنطق التفاعلي الكامل                                 -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * 1. بيانات قسم الملخصات (8 فصول متكاملة من المنهج)
+     */
+    const SUMMARIES_DATA = [
+      {
+        id: 'ch1',
+        tag: 'الباب الأول • الفصل الأول',
+        title: 'الإطار الفكري للمحاسبة المالية',
+        summary: 'النشأة التاريخية وباشيلو، الفروع والوظائف، الفروض والمبادئ والقيود، المستخدمون والخصائص النوعية، ومفاهيم بنود القوائم.',
+        points: [
+          'النشأة والتطور: بدأت بصورتها البدائية في الحضارات القديمة (الفراعنة، بابل، الإغريق، الرومان) ثم تطورت قواعد القيد المزدوج على يد لوكا باشيلو في إيطاليا عام 1494م، وتوسعت مع الثورة الصناعية والشركات المساهمة والحاسبات.',
+          'الفروع والوظائف: من فروعها المالية، التكاليف، الإدارية، الحكومية، الضريبية، الاجتماعية، الدولية، القومية، المراجعة، والإلكترونية. ووظائفها الأربع: التسجيل، التبويب، التلخيص، والتوصيل.',
+          'الفروض المحاسبية: الوحدة الاقتصادية، الاستمرارية، وحدة القياس النقدي، والدورية.',
+          'المبادئ والقيود: المبادئ تشمل (التكلفة التاريخية، الاعتراف بالإيراد، المقابلة، الإفصاح الشامل)، والقيود تشمل (التكلفة والعائد، الأهمية النسبية، ممارسات الصناعة، والتحفظ/الحيطة والحذر).',
+          'الخصائص النوعية: أساسية (الملاءمة بأهميتها النسبية والعرض الصادق بالاكتمال والحياد والخلو من الأخطاء) وثانوية (القابلية للمقارنة والثبات، القابلية للتحقق المباشر وغير المباشر، التوقيت المناسب، القابلية للفهم).'
+        ]
+      },
+      {
+        id: 'ch2',
+        tag: 'الباب الأول • الفصل الثاني',
+        title: 'مقومات النظام المحاسبي',
+        summary: 'المجموعة المستندية، الدفاتر الإلزامية والاختيارية، دليل الحسابات، والقوائم المالية الأربع.',
+        points: [
+          'المجموعة المستندية: أدلة إثبات موضوعية؛ تنقسم إلى مستندات خارجية (واردة من الغير) ومستندات داخلية (تُصمم داخل المنشأة وتُراعى فيها التسلسل الرقمي والتوقيع والبساطة).',
+          'المجموعة الدفترية: إلزامية قانوناً (اليومية العامة، الجرد، المراسلات) واختيارية (المسودة، الأستاذ، ميزان المراجعة، الدفاتر البيانية).',
+          'دليل الحسابات: قائمة منظمة ومُرمّزة (رقمياً أو أبجدياً أو كليهما) لتبويب وتتبع الحسابات.',
+          'القوائم المالية: قائمة الدخل، قائمة التغيرات في حقوق الملكية، قائمة المركز المالي، وقائمة التدفق النقدي (بالطريقتين المباشرة وغير المباشرة).'
+        ]
+      },
+      {
+        id: 'ch3',
+        tag: 'الباب الأول • الفصل الثالث',
+        title: 'معادلة المركز المالي وقاعدة القيد المزدوج',
+        summary: 'الأصول = الخصوم + حقوق الملكية، الأثر الطردي والعكسي للعمليات، وطبيعة الحسابات المدينة والدائنة.',
+        points: [
+          'معادلة المركز المالي: الأصول = الخصوم + حقوق الملكية، وتبقى متوازنة بعد كل عملية مالية.',
+          'الأثر الطردي والعكسي: التأثير عبر جانبي المعادلة يكون طردياً (زيادة أصل مع زيادة خصم أو حقوق ملكية، أو نقصه مع نقصه)، بينما التأثير داخل جانب واحد يكون عكسياً (زيادة أصل ونقص أصل آخر).',
+          'قاعدة القيد المزدوج: لكل عملية طرف مدين (آخذ) وطرف دائن (عاطٍ) متساويان في القيمة. الأصول والمصروفات والمسحوبات بطبيعتها مدينة، بينما الخصوم وحقوق الملكية والإيرادات دائنة.'
+        ]
+      },
+      {
+        id: 'ch4',
+        tag: 'الباب الثاني • الفصل الأول',
+        title: 'المعالجة المحاسبية للعمليات المالية',
+        summary: 'القيود البسيطة والمركبة، الجرد الدوري والمستمر، الخصومات، الديون المعدومة، النقدية، الأوراق التجارية، والمسحوبات.',
+        points: [
+          'دفتر اليومية: يسجل العمليات زمنياً؛ القيد البسيط له طرف مدين واحد وطرف دائن واحد، والمركب يضم أكثر من حساب في أحد الطرفين أو كليهما.',
+          'الجرد الدوري والمستمر: في الدوري تُستخدم المشتريات والمبيعات ومردوداتهما ومسموحاتهما ومصروفات الشراء؛ وفي المستمر يُستخدم حـ/ المخزون السلعي وتُثبت تكلفة البضاعة المباعة باستمرار.',
+          'الخصومات والديون المعدومة: الخصم التجاري لا يُسجل كحساب مستقل بل يُخصم من الفاتورة؛ الخصم النقدي مرتبط بفترة السداد؛ الديون المعدومة تجعل حـ/ الديون المعدومة مديناً وحـ/ العملاء دائناً.',
+          'التمويل والاستثمار والمسحوبات: التمييز بين المصروف الإيرادي والرأسمالي، أنواع الأوراق التجارية (الشيك، الكمبيالة، السند الأذني)، وإثبات المسحوبات الشخصية (بالتكلفة في حـ/ المشتريات أو بسعر البيع في حـ/ المبيعات).'
+        ]
+      },
+      {
+        id: 'ch5',
+        tag: 'الباب الثاني • الفصل الثاني',
+        title: 'تبويب الأرصدة في دفتر الأستاذ',
+        summary: 'الترحيل والترصيد، الرصيد المرحل والمنقول والحساب المقفل، وتصنيف الحسابات الشخصية والحقيقية والوهمية.',
+        points: [
+          'الترحيل والترصيد: يُنقل القيد من اليومية إلى صفحة الحساب المختص في الأستاذ، ثم يُجمع الجانبان ويُثبت الفرق في الجانب الأقل كـ (رصيد مرحل) ويُرحّل للجانب الطبيعي في الفترة التالية كـ (رصيد منقول).',
+          'الحساب المقفل: إذا تساوى الجانب المدين والدائن يصبح الحساب مقفلاً دون رصيد.',
+          'أنواع الحسابات: شخصية (طبيعية ومعنوية)، حقيقية (ملموسة وغير ملموسة)، ووهمية (إيرادات/أرباح دائنة ومصروفات/خسائر مدينة).'
+        ]
+      },
+      {
+        id: 'ch6',
+        tag: 'الباب الثاني • الفصل الثالث',
+        title: 'ميزان المراجعة المعدل والأخطاء المحاسبية',
+        summary: 'إعداده بالمجاميع والأرصدة، الأخطاء التي لا تخل بالتوازن والتي تخل به، وطرق التصحيح وحساب المعلق.',
+        points: [
+          'ميزان المراجعة: بيان يُعد بالمجاميع أو بالأرصدة للتحقق من التوازن الحسابي واكتشاف الأخطاء والتمهيد للقوائم المالية.',
+          'أخطاء لا تؤثر على التوازن: الحذف الكلي، الأخطاء الفنية (الخلط بين أصل ومصروف)، الأخطاء الكتابية المتساوية الطرفين، والتكرار.',
+          'أخطاء تؤثر على التوازن: حذف أحد طرفي القيد، أخطاء الأرقام والأصفار، عكس الترحيل، أو أخطاء الترصيد؛ وتُصحح بقيود تصحيحية أو بالشطب الموقّع أو بتوسيط حـ/ المعلق عند وجود فرق بعد انتهاء الفترة.'
+        ]
+      },
+      {
+        id: 'ch7',
+        tag: 'الباب الثالث • الفصل الأول',
+        title: 'الحسابات الختامية والميزانية',
+        summary: 'حساب المتاجرة، حساب الأرباح والخسائر وقائمة الدخل، حساب التشغيل، وقائمة المركز المالي.',
+        points: [
+          'حساب المتاجرة: يحدد مجمل الربح أو الخسارة (صافي المبيعات - تكلفة البضاعة المباعة)، وتُقوَّم بضاعة آخر المدة بالتكلفة أو السوق أيهما أقل (الحيطة والحذر).',
+          'حساب الأرباح والخسائر وقائمة الدخل: يقابل الإيرادات والمكاسب بالمصروفات والخسائر لاستخراج صافي الربح أو الخسارة، ويُضاف في المنشآت الصناعية حساب التشغيل.',
+          'قائمة المركز المالي: توضح الأصول والخصوم وحقوق الملكية في تاريخ محدد، وتُبرز صافي رأس المال العامل (الأصول المتداولة - الالتزامات المتداولة) ورأس المال المستثمر.'
+        ]
+      },
+      {
+        id: 'ch8',
+        tag: 'الباب الثالث • الفصول الثاني والثالث',
+        title: 'التسويات الختامية وقياس وتقييم الأصول',
+        summary: 'أساس الاستحقاق للمصروفات والإيرادات المستحقة والمقدمة، وحساب الإهلاك، ومدخل تقييم الأصول.',
+        points: [
+          'المصروف المستحق: يخص الفترة ولم يُدفع (مدين: المصروف / دائن: المصروف المستحق في الخصوم المتداولة).',
+          'المصروف المقدم: مدفوع ويخص فترة قادمة (مدين: المصروف المقدم في الأصول المتداولة / دائن: المصروف).',
+          'الإيراد المستحق والمقدم: الإيراد المستحق يخص الفترة ولم يُحصَّل (مدين: الإيراد المستحق في الأصول المتداولة / دائن: الإيراد)، والإيراد المقدم محصَّل ويخص فترة قادمة (مدين: الإيراد / دائن: الإيراد المقدم في الخصوم المتداولة).',
+          'الإهلاك وتقييم الأصول: الأراضي لا تُهلك، وفي القسط المتناقص يُؤخذ في الاعتبار مجمع الإهلاك السابق؛ كما يتطلب تقييم الأصول الحكم المهني والالتزام بالمعايير المحاسبية (مثل معيار المحاسبة المصري رقم 47 للأدوات المالية).'
+        ]
+      }
+    ];
+
+    /**
+     * 2. بيانات قسم أهم الأجزاء والأشكال التطبيقية (12 محوراً وأمثلة عملية)
+     */
+    const FOCUS_ITEMS_DATA = [
+      {
+        id: 'f1',
+        badge: 'مفاهيم أساسية',
+        title: 'الفرق بين الفروض والمبادئ والقيود المحاسبية',
+        summary: 'قاعدة ذهبية لمنع الخلط بين الفروض الأربعة والمبادئ الأربعة والقيود الأربعة في أسئلة الاختيار والصح والخطأ.',
+        explanation: 'تنقسم الأسس المحاسبية إلى ثلاث مجموعات متمايزة: (1) الفروض: الوحدة الاقتصادية، الاستمرارية، وحدة القياس النقدي، الدورية. (2) المبادئ: التكلفة التاريخية، الاعتراف بالإيراد، المقابلة، الإفصاح الشامل. (3) القيود: التكلفة والعائد، الأهمية النسبية، ممارسات الصناعة، والتحفظ (الحيطة والحذر).',
+        example: 'مثال: تقدير بضاعة آخر المدة بالتكلفة أو السوق أيهما أقل يطبق قيد التحفظ، بينما تحميل إيراد الشهر بمرتبات موظفي الشهر يطبق مبدأ المقابلة.'
+      },
+      {
+        id: 'f2',
+        badge: 'جودة المعلومات',
+        title: 'الخصائص النوعية الأساسية والثانوية للمعلومات المالية',
+        summary: 'التمييز الدقيق بين الخصائص الأساسية (الملاءمة والعرض الصادق) والخصائص الثانوية المعززة.',
+        explanation: 'الملاءمة تضم القيمة التنبؤية والقيمة التأكيدية والأهمية النسبية. العرض الصادق يتطلب الاكتمال والحياد والخلو من الأخطاء. أما الخصائص الثانوية فهي القابلية للمقارنة (التي تتحقق بالثبات في السياسات)، والقابلية للتحقق (مباشر وغير مباشر)، والتوقيت المناسب، والقابلية للفهم.',
+        example: 'مثال: جرد الخزينة فعلياً بالعدّ يُعد تحققاً مباشراً، بينما إعادة احتساب إهلاك آلة بناءً على معادلة الإهلاك تُعد تحققاً غير مباشر.'
+      },
+      {
+        id: 'f3',
+        badge: 'قواعد القيد',
+        title: 'قواعد المدين والدائن ومعادلة المركز المالي',
+        summary: 'الأصول والمصروفات والمسحوبات مدينة بطبيعتها؛ والخصوم وحقوق الملكية والإيرادات دائنة بطبيعتها.',
+        explanation: 'معادلة المركز المالي: الأصول = الخصوم + حقوق الملكية. أي زيادة في الأصول أو المصروفات أو المسحوبات تُسجل في الجانب المدين ونقصها في الدائن، وأي زيادة في الخصوم أو حقوق الملكية أو الإيرادات تُسجل في الجانب الدائن ونقصها في المدين.',
+        example: 'مثال: سداد 10,000 جنيه للدائنين نقداً ينقص أصلاً (الخزينة دائنة) وينقص خصماً (الدائنون مدينون) بنفس المبلغ فتبقى المعادلة متوازنة.'
+      },
+      {
+        id: 'f4',
+        badge: 'نظم الجرد',
+        title: 'الفرق بين الجرد الدوري والجرد المستمر',
+        summary: 'كيف تختلف الحسابات المستخدمة وقيود الشراء والبيع والمردودات بين النظامين.',
+        explanation: 'في الجرد الدوري نستخدم حسابات المشتريات والمبيعات ومردوداتهما ومسموحاتهما ومصروفات النقل، ولا نعرف تكلفة البضاعة المباعة إلا بالجرد آخر الفترة. في الجرد المستمر نستخدم حـ/ المخزون السلعي بدلاً من المشتريات، ونُسجل قيداً بتكلفة البضاعة المباعة عند كل عملية بيع.',
+        example: 'مثال: عند شراء بضاعة على الحساب بـ 7,000 جنيه في الجرد الدوري: من حـ/ المشتريات 7,000 إلى حـ/ الدائنون (سعيد) 7,000؛ وفي المستمر: من حـ/ المخزون السلعي 7,000 إلى حـ/ الدائنون 7,000.'
+      },
+      {
+        id: 'f5',
+        badge: 'عمليات تجارية',
+        title: 'الخصومات التجارية والنقدية والمسحوبات الشخصية',
+        summary: 'متى يُسجل الخصم ومتى يُخصم دون قيد، وكيف تُعالج المسحوبات بالتكلفة أو بسعر البيع.',
+        explanation: 'الخصم التجاري لا يُسجل في الدفاتر كحساب مستقل بل يُطرح من الفاتورة ويُقيد الصافي. الخصم النقدي يُمنح لتشجيع السداد خلال فترة محددة (مكتسب للمشتري، مسموح به للبائع). المسحوبات الشخصية تكون مدينة، وإذا كانت بضاعة بالتكلفة فالدائن حـ/ المشتريات، وإذا كانت بسعر البيع فالدائن حـ/ المبيعات.',
+        example: 'مثال: سحب صاحب المنشأة بضاعة لاستخدامه الشخصي بسعر البيع: من حـ/ المسحوبات إلى حـ/ المبيعات.'
+      },
+      {
+        id: 'f6',
+        badge: 'الرقابة والتصحيح',
+        title: 'الأخطاء المحاسبية وميزان المراجعة وحساب المعلق',
+        summary: 'لماذا لا يضمن توازن ميزان المراجعة خلو الدفاتر من الأخطاء، وكيف تُصحح الأخطاء.',
+        explanation: 'الأخطاء التي لا تخل بتوازن الميزان تشمل الحذف الكلي والخطأ الفني (كالخلط بين أصل ومصروف). الأخطاء التي تخل بالتوازن تشمل حذف أحد طرفي القيد أو أخطاء الأرقام أو عكس الترحيل. إذا ظهر فرق بعد انتهاء الفترة ولم يُعرف سببه فوراً يُوسَّط حـ/ المعلق.',
+        example: 'مثال: شراء آلات بـ 400,000 جنيه وتسجيلها خطأً في حـ/ المشتريات خطأ فني لا يخل بتوازن الميزان، ويُصحح بجعل حـ/ الآلات مديناً وحـ/ المشتريات دائناً.'
+      },
+      {
+        id: 'f7',
+        badge: 'التسويات والإهلاك',
+        title: 'التسويات الجردية وحساب إهلاك الأصول الثابتة',
+        summary: 'معالجة المصروفات والإيرادات المستحقة والمقدمة، وقاعدة عدم إهلاك الأراضي وحساب الإهلاك.',
+        explanation: 'تُجرى التسويات لتطبيق أساس الاستحقاق: المصروف المستحق (مدين: المصروف / دائن: المصروف المستحق بالخصوم المتداولة)، المصروف المقدم (مدين: المصروف المقدم بالأصول المتداولة / دائن: المصروف)، الإيراد المستحق (مدين: الإيراد المستحق بالأصول المتداولة / دائن: الإيراد)، الإيراد المقدم (مدين: الإيراد / دائن: الإيراد المقدم بالخصوم المتداولة).',
+        example: 'مثال: عقار قيمته 500,000 جنيه وبه أراضٍ بـ 100,000 جنيه (المباني 400,000 جنيه)، والأراضي لا تُهلك؛ وفي القسط المتناقص يُراعى مجمع الإهلاك السابق.'
+      },
+      {
+        id: 'f8',
+        badge: 'شكل رقم (1)',
+        title: 'شكل نظام المعلومات المحاسبي ومراحله',
+        summary: 'الربط بين المدخلات (المستندات) وعمليات التشغيل المحاسبي والمخرجات (القوائم المالية).',
+        explanation: 'يبدأ النظام المحاسبي بالمدخلات وهي المستندات المؤيدة للعمليات (فواتير البيع والشراء، كشوف الأجور، أذون الصرف)، ثم التشغيل (اليومية العامة، الأستاذ العام، ميزان المراجعة، التسويات الجردية، ميزان المراجعة بعد التسويات)، وصولاً إلى المخرجات (القوائم المالية والتقارير).',
+        example: 'مثال تطبيقي: فاتورة شراء بضاعة (مدخل) ← تسجيل وترحيل وتسوية في اليومية والأستاذ وميزان المراجعة (تشغيل) ← قائمة الدخل وقائمة المركز المالي (مخرج).',
+        tableData: {
+          headers: ['المرحلة', 'المكونات الرئيسية', 'الدور في النظام'],
+          rows: [
+            ['1. المدخلات', 'المستندات الأصلية (فواتير، كشوف أجور، أذون صرف)', 'إثبات موضوعي لحدوث العملية المالية'],
+            ['2. التشغيل والمعالجة', 'اليومية العامة ← الأستاذ ← ميزان المراجعة ← التسويات', 'تسجيل وتبويب وتلخيص وتطبيق أساس الاستحقاق'],
+            ['3. المخرجات', 'قائمة الدخل، المركز المالي، حقوق الملكية، التدفق النقدي', 'توفير معلومات قرارية للمستخدمين']
+          ]
+        }
+      },
+      {
+        id: 'f9',
+        badge: 'شكل رقم (2)',
+        title: 'شكل صفحة دفتر اليومية العامة وقيودها',
+        summary: 'أعمدة اليومية العامة وقواعد كتابة القيد البسيط والمركب وشرح العملية.',
+        explanation: 'تضم صفحة اليومية أعمدة: (منه / المبلغ المدين)، (له / المبلغ الدائن)، (البيان)، (رقم القيد)، (رقم المستند)، (رقم صفحة الأستاذ)، و(التاريخ). يُكتب "من حـ/ ..." في الطرف المدين و"إلى حـ/ ..." في الطرف الدائن مع شرح مختصر وترك سطر فاصل بين القيود.',
+        example: 'مثال تطبيقي: شراء بضاعة نقداً بـ 15,000 جنيه في 1/1/2020 ← 15,000 من حـ/ المشتريات / 15,000 إلى حـ/ الخزينة.',
+        tableData: {
+          headers: ['منه (مدين)', 'له (دائن)', 'البيان', 'التاريخ'],
+          rows: [
+            ['15,000', '', 'من حـ/ المشتريات', '2020/1/1'],
+            ['', '15,000', 'إلى حـ/ الخزينة (شراء بضاعة نقداً)', '2020/1/1']
+          ]
+        }
+      },
+      {
+        id: 'f10',
+        badge: 'شكل رقم (3)',
+        title: 'شكل حساب دفتر الأستاذ وطريقة الترحيل والترصيد',
+        summary: 'حساب حرف T / ذو الجانبين، وكيفية استخراج الرصيد المرحل والمنقول أو قفل الحساب.',
+        explanation: 'ينقسم حساب الأستاذ إلى جانب مدين (منه) وجانب دائن (له)، ويضم التاريخ ورقم صفحة اليومية والبيان والمبلغ. عند الترصيد يُجمع الجانبان ويُثبت الأكبر أسفلهما، ويُوضع الفرق في الجانب الأصغر كـ "رصيد مرحل" ثم يُنقل كـ "رصيد منقول" في بداية الفترة التالية.',
+        example: 'مثال تطبيقي: إيداع 90,000 جنيه رأس مال نقداً (مدين الخزينة) وشراء أراضي بـ 80,000 وأثاث بـ 20,000 نقداً (دائن الخزينة).',
+        tableData: {
+          headers: ['جانب مدين (منه)', 'المبلغ', 'جانب دائن (له)', 'المبلغ'],
+          rows: [
+            ['إلى حـ/ رأس المال', '90,000', 'من حـ/ الأراضي', '80,000'],
+            ['رصيد مرحل (في الجانب الأصغر)', '10,000', 'من حـ/ الأثاث', '20,000'],
+            ['الإجمالي المتساوي', '100,000', 'الإجمالي المتساوي', '100,000']
+          ]
+        }
+      },
+      {
+        id: 'f11',
+        badge: 'شكل رقم (4)',
+        title: 'أشكال ميزان المراجعة المعدل (بالمجاميع وبالأرصدة)',
+        summary: 'كيف يُعرض ميزان المراجعة بالمجاميع وكيف يُعرض بالأرصدة مع تساوي إجمالي المدين والدائن.',
+        explanation: 'يُعد ميزان المراجعة بالمجاميع (مجاميع مدينة ومجاميع دائنة لكل حساب) أو بالأرصدة (أرصدة مدينة وأرصدة دائنة لكل حساب)، ويجب أن يتطابق إجمالي الجانب المدين مع إجمالي الجانب الدائن.',
+        example: 'مثال تطبيقي: في ميزان المراجعة بالأرصدة لمنشأة الحمد، تُجمع أرصدة الخزينة والبنك والعقارات والمشتريات في المدين لتتساوى مع المبيعات والدائنين وأوراق الدفع ورأس المال المتمم في الدائن (1,213,700 جنيه).',
+        tableData: {
+          headers: ['اسم الحساب', 'رصيد مدين', 'رصيد دائن'],
+          rows: [
+            ['الخزينة والبنك والعقارات والمشتريات (مثال)', '1,213,700', '—'],
+            ['المبيعات والدائنين وأوراق الدفع ورأس المال المتمم', '—', '1,213,700']
+          ]
+        }
+      },
+      {
+        id: 'f12',
+        badge: 'شكل رقم (5)',
+        title: 'أشكال الحسابات الختامية وقائمة الدخل والمركز المالي والتدفق النقدي',
+        summary: 'صورة متكاملة لحساب المتاجرة، وحساب الأرباح والخسائر / قائمة الدخل، وقائمة المركز المالي، وقائمة التدفق النقدي.',
+        explanation: 'حساب المتاجرة يستخرج مجمل الربح أو الخسارة، وحساب الأرباح والخسائر / قائمة الدخل يستخرج صافي الربح أو الخسارة، وقائمة المركز المالي تعرض الأصول والخصوم وحقوق الملكية وصافي رأس المال العامل، وقائمة التدفق النقدي تعرض الأنشطة التشغيلية والاستثمارية والتمويلية.',
+        example: 'مثال تطبيقي: صافي رأس المال العامل = الأصول المتداولة - الالتزامات المتداولة؛ وفي قائمة التدفق النقدي غير المباشرة نبدأ بصافي الدخل المحاسبي ونُعدّل بالتسويات والتغيرات في رأس المال العامل.',
+        tableData: {
+          headers: ['القائمة / الحساب الختامي', 'النتيجة / البند الرئيسي', 'العلاقة الأساسية'],
+          rows: [
+            ['حساب المتاجرة', 'مجمل الربح أو الخسارة', 'صافي المبيعات − تكلفة البضاعة المباعة'],
+            ['حـ/ الأرباح والخسائر / قائمة الدخل', 'صافي الربح أو الخسارة', 'مجمل الربح + إيرادات أخرى − مصروفات وخسائر'],
+            ['قائمة المركز المالي', 'المركز المالي وصافي رأس المال العامل', 'الأصول = الخصوم + حقوق الملكية']
+          ]
+        }
+      }
+    ];
+
+    /**
+     * 3. بيانات بنك الأسئلة الكامل: 50 سؤال صح وخطأ (tf) + 50 سؤال اختيار من متعدد (mcq)
+     */
+    const QUESTIONS_DATA = [
+      // ==================== 50 سؤال صح وخطأ ====================
+      { id: 1, type: 'tf', question: 'ظهرت المحاسبة بصورتها البدائية في الحضارات القديمة كالبابليين والإغريق والرومان والفراعنة.', correctBool: true, explanation: 'صح؛ ارتبطت المحاسبة بنشأة المجتمعات وتدوين عمليات التبادل والمقايضة في سجلات كالألواح الطينية.' },
+      { id: 2, type: 'tf', question: 'وضع لوكا باشيلو أسس القيد المزدوج في إيطاليا عام 1494م.', correctBool: true, explanation: 'صح؛ حدد لوكا باشيلو في كتابه عام 1494م طرفي العملية المالية (الآخذ والعاطي / المدين والدائن).' },
+      { id: 3, type: 'tf', question: 'المحاسبة بدأت علماً ولم تمر بمرحلة الفن أو المهنة.', correctBool: false, explanation: 'خطأ؛ بدأت المحاسبة كفن يتطلب الممارسة ثم تطورت لتصبح علماً تحكمه نظريات ومبادئ ومهنة ذات قواعد.' },
+      { id: 4, type: 'tf', question: 'المحاسبة المالية تركز أساساً على توفير معلومات لخدمة الأطراف الخارجية عن نتيجة النشاط والمركز المالي.', correctBool: true, explanation: 'صح؛ هذا هو الهدف الجوهري للمحاسبة المالية بتقديم قوائم مالية موثوقة للأطراف الخارجية.' },
+      { id: 5, type: 'tf', question: 'نشأت محاسبة التكاليف في بداية القرن السادس عشر استجابة لمتطلبات الثورة الصناعية في أوروبا.', correctBool: true, explanation: 'صح؛ ظهرت لقياس تكلفة المنتج والرقابة على عناصر التكلفة في المنشآت الصناعية.' },
+      { id: 6, type: 'tf', question: 'المحاسبة الحكومية تهدف إلى تحقيق الربح وتحديد نصيب كل مساهم.', correctBool: false, explanation: 'خطأ؛ الوحدات الحكومية لا تهدف إلى الربح، وتهتم بتنفيذ الموازنة العامة وحصر الإيرادات والنفقات.' },
+      { id: 7, type: 'tf', question: 'التبويب هو تسجيل المعاملات المالية في دفتر اليومية أولاً بأول.', correctBool: false, explanation: 'خطأ؛ التسجيل هو إثبات العمليات في اليومية، أما التبويب فهو تصنيف العمليات المتجانسة في دفاتر الأستاذ.' },
+      { id: 8, type: 'tf', question: 'التلخيص يتمثل في إعداد ملخص للعمليات المتماثلة في ميزان المراجعة.', correctBool: true, explanation: 'صح؛ وتلي التلخيص مرحلة التوصيل بإعداد وعرض القوائم المالية.' },
+      { id: 9, type: 'tf', question: 'يعني فرض الوحدة الاقتصادية استقلال أنشطة المنشأة مالياً عن ملاكها وعن الوحدات الأخرى.', correctBool: true, explanation: 'صح؛ فللمنشأة ذمة وشخصية محاسبية مستقلة عن ملاكها.' },
+      { id: 10, type: 'tf', question: 'يقوم فرض الاستمرارية على افتراض أن المنشأة ستُصفَّى خلال فترة قصيرة.', correctBool: false, explanation: 'خطأ؛ يُفترض أن للمنشأة حياة مستمرة تكفي للوفاء بالتزاماتها وتحقيق أهدافها.' },
+      { id: 11, type: 'tf', question: 'فرض الدورية نشأ لأن الأطراف لا تستطيع الانتظار حتى تصفية المنشأة لمعرفة نتيجة أعمالها.', correctBool: true, explanation: 'صح؛ لذلك تُقسَّم حياة المنشأة إلى فترات مالية (شهرية أو ربع سنوية أو سنوية).' },
+      { id: 12, type: 'tf', question: 'مبدأ التكلفة التاريخية يعتمد على تقييم الأصول والخصوم بسعر الحصول عليها لكونه موضوعياً وموثوقاً.', correctBool: true, explanation: 'صح؛ لأن التكلفة التاريخية تستند إلى مستندات فعلية وموضوعية.' },
+      { id: 13, type: 'tf', question: 'وفق مبدأ المقابلة، يُعترف بالمصروف بمجرد دفع الأجور دون النظر إلى مساهمته في تحقيق الإيراد.', correctBool: false, explanation: 'خطأ؛ مبدأ المقابلة يربط المصروف بالإيراد الذي ساهم في تحقيقه خلال الفترة نفسها.' },
+      { id: 14, type: 'tf', question: 'يمكن تطبيق مبدأ الإفصاح الشامل بإظهار المعلومة ضمن القوائم المالية أو كملاحظة مرفقة بها.', correctBool: true, explanation: 'صح؛ يهدف الإفصاح الشامل لإيراد جميع المعلومات المؤثرة في قرارات المستخدمين.' },
+      { id: 15, type: 'tf', question: 'قيد الأهمية النسبية يعني أن البند يكون مهماً إذا كان حذفه أو إهماله يؤثر في قرارات المستخدمين.', correctBool: true, explanation: 'صح؛ أما البنود غير المؤثرة فتعالج بمرونة دون الإخلال بجوهر القوائم.' },
+      { id: 16, type: 'tf', question: 'قيد التحفظ (الحيطة والحذر) يعني المبالغة في تقدير قيمة الأصول والدخل عند وجود شك.', correctBool: false, explanation: 'خطأ؛ التحفظ يعني عدم المبالغة أو المغالاة في قيمة الأصول أو الدخل عند وجود شك.' },
+      { id: 17, type: 'tf', question: 'يُعد المستثمرون والمقرضون والحكومات من المستخدمين الخارجيين للمعلومات المحاسبية.', correctBool: true, explanation: 'صح؛ جميعهم أطراف خارج إدارة المنشأة يعتمدون على القوائم المالية لاتخاذ قراراتهم.' },
+      { id: 18, type: 'tf', question: 'يُعد المديرون والموظفون داخل المنشأة من المستخدمين الداخليين.', correctBool: true, explanation: 'صح؛ لارتباطهم المباشر بإدارة العمل وتقييم الأداء والتخطيط داخل المنشأة.' },
+      { id: 19, type: 'tf', question: 'الملاءمة والعرض الصادق هما من خصائص الجودة الثانوية للمعلومات المالية.', correctBool: false, explanation: 'خطأ؛ الملاءمة والعرض الصادق هما من خصائص الجودة الأساسية، بينما المقارنة والتحقق والتوقيت والفهم ثانوية.' },
+      { id: 20, type: 'tf', question: 'للمعلومة المحاسبية قيمة تنبؤية إذا ساعدت المستخدمين في توقع النتائج المستقبلية.', correctBool: true, explanation: 'صح؛ وتتكامل مع القيمة التأكيدية التي تقوّم وتراجع التوقعات السابقة.' },
+      { id: 21, type: 'tf', question: 'الثبات (الاتساق) هو الهدف النهائي، والقابلية للمقارنة هي مجرد وسيلة.', correctBool: false, explanation: 'خطأ؛ العكس صحيح؛ القابلية للمقارنة هي الهدف، والثبات في استخدام الطرق المحاسبية هو الوسيلة لتحقيقها.' },
+      { id: 22, type: 'tf', question: 'عد النقدية فعلياً يُعد مثالاً على التحقق غير المباشر.', correctBool: false, explanation: 'خطأ؛ عد النقدية بالملاحظة المباشرة يُعد من التحقق المباشر.' },
+      { id: 23, type: 'tf', question: 'الأصول الثابتة غير الملموسة لها كيان مادي وتشغل حيزاً كالآلات والسيارات.', correctBool: false, explanation: 'خطأ؛ الأصول غير الملموسة معنوية ولا كيان مادي لها مثل الشهرة وبراءات الاختراع والعلامات التجارية.' },
+      { id: 24, type: 'tf', question: 'حقوق الملكية تمثل الفرق بين الأصول والخصوم.', correctBool: true, explanation: 'صح؛ تُعرف حقوق الملكية أو صافي الأصول بأنها الجزء المتبقي من الأصول بعد طرح الخصوم.' },
+      { id: 25, type: 'tf', question: 'توزيعات الملاك تؤدي إلى زيادة حقوق الملكية في المنشأة.', correctBool: false, explanation: 'خطأ؛ توزيعات الملاك تؤدي إلى نقص صافي الأصول وتخفيض حقوق الملكية.' },
+      { id: 26, type: 'tf', question: 'مقومات النظام المحاسبي اليدوي تختلف جذرياً عن مقومات النظام الإلكتروني في وجود الدفاتر والقوائم.', correctBool: false, explanation: 'خطأ؛ المقومات الأساسية موجودة في كليهما (مستندات، دفاتر، دليل حسابات، قوائم مالية).' },
+      { id: 27, type: 'tf', question: 'المستندات الداخلية تصممها المنشأة وتتحكم في شكلها وعدد صورها وتواريخها.', correctBool: true, explanation: 'صح؛ مثل فواتير البيع وكشوف الأجور وإيصالات التوريد، وتُراعى فيها التسلسل الرقمي والتوقيع.' },
+      { id: 28, type: 'tf', question: 'تُعد دفاتر اليومية العامة والجرد والمراسلات من الدفاتر التجارية الإلزامية وفق قانون الدفاتر التجارية.', correctBool: true, explanation: 'صح؛ نصّ عليها القانون رقم 388 لسنة 1953 المعدل بالقانون رقم 58 لسنة 1954.' },
+      { id: 29, type: 'tf', question: 'دفتر المسودة (التسويدة) يُعد دفتراً إلزامياً ولا يجوز فيه الشطب أو التعديل.', correctBool: false, explanation: 'خطأ؛ دفتر المسودة اختياري وتثبت فيه العمليات مبدئياً ويمكن فيه التعديل والتصحيح قبل القيد في اليومية.' },
+      { id: 30, type: 'tf', question: 'يمكن ترميز دليل الحسابات باستخدام الأرقام أو الحروف الأبجدية أو كليهما.', correctBool: true, explanation: 'صح؛ لتسهيل تبويب الحسابات وتتبعها في النظام المحاسبي.' },
+      { id: 31, type: 'tf', question: 'قائمة الدخل تقيس المركز المالي للمنشأة في لحظة زمنية معينة.', correctBool: false, explanation: 'خطأ؛ قائمة الدخل تقيس نتيجة النشاط (ربح أو خسارة) عن فترة مالية، بينما المركز المالي يوضح الأصول والخصوم وحقوق الملكية.' },
+      { id: 32, type: 'tf', question: 'صافي رأس المال العامل يساوي الأصول المتداولة مطروحاً منها الالتزامات المتداولة.', correctBool: true, explanation: 'صح؛ وهو مؤشر مهم للسيولة والقدرة التشغيلية في قائمة المركز المالي.' },
+      { id: 33, type: 'tf', question: 'تُقسم قائمة التدفقات النقدية إلى أنشطة تشغيلية واستثمارية وتمويلية.', correctBool: true, explanation: 'صح؛ وتُعد بالطريقة المباشرة أو غير المباشرة لبيان التغير في النقدية خلال الفترة.' },
+      { id: 34, type: 'tf', question: 'إذا أثرَت العملية المالية على جانبي معادلة المركز المالي فإن الأثر يكون عكسياً.', correctBool: false, explanation: 'خطأ؛ الأثر على جانبي المعادلة يكون طردياً، بينما الأثر داخل جانب واحد يكون عكسياً.' },
+      { id: 35, type: 'tf', question: 'شراء أثاث نقداً يؤثر على جانب الأصول فقط بزيادة أصل ونقص أصل آخر بنفس القيمة.', correctBool: true, explanation: 'صح؛ مثال على التأثير العكسي داخل جانب واحد (الأصول) مع بقاء المعادلة متوازنة.' },
+      { id: 36, type: 'tf', question: 'الأصول والمصروفات بطبيعتها مدينة، وتزيد بجعلها مدينة وتنقص بجعلها دائنة.', correctBool: true, explanation: 'صح؛ هذه هي القاعدة الأساسية لحسابات الأصول والمصروفات.' },
+      { id: 37, type: 'tf', question: 'الخصوم وحقوق الملكية والإيرادات بطبيعتها دائنة، وتزيد بجعلها دائنة وتنقص بجعلها مدينة.', correctBool: true, explanation: 'صح؛ تزيد في الجانب الدائن وتنقص في الجانب المدين.' },
+      { id: 38, type: 'tf', question: 'القيد البسيط هو القيد الذي يضم أكثر من حساب في الطرف المدين أو الدائن.', correctBool: false, explanation: 'خطأ؛ القيد البسيط يؤثر في حسابين فقط (مدين واحد ودائن واحد)، أما الذي يضم أكثر من حساب فهو القيد المركب.' },
+      { id: 39, type: 'tf', question: 'في ظل نظام الجرد المستمر، تُسجل البضاعة المشتراة في حـ/ المخزون السلعي وليس حـ/ المشتريات.', correctBool: true, explanation: 'صح؛ ويُحدد المخزون وتكلفة البضاعة المباعة باستمرار بعد كل عملية.' },
+      { id: 40, type: 'tf', question: 'الخصم التجاري يُسجل في دفتر اليومية في حساب مستقل باسم "خصم تجاري".', correctBool: false, explanation: 'خطأ؛ الخصم التجاري لا يُسجل كحساب مستقل في الدفاتر، بل يُخصم من قيمة الفاتورة وتُقيد العملية بالصافي.' },
+      { id: 41, type: 'tf', question: 'الخصم النقدي يُمنح لتشجيع السداد خلال مهلة محددة، ويُعد خصماً مكتسباً للمشتري ومسموحاً به للبائع.', correctBool: true, explanation: 'صح؛ يرتبط بفترة السداد المحددة في شروط البيع.' },
+      { id: 42, type: 'tf', question: 'الديون المعدومة هي ديون مستحقة يتعذر تحصيلها، وتُثبت بجعل حـ/ الديون المعدومة مديناً وحـ/ العملاء دائناً.', correctBool: true, explanation: 'صح؛ وإذا حُصِّل منها شيء لاحقاً يُجعل حـ/ الخزينة مديناً وحـ/ الديون المعدومة المحصلة دائناً.' },
+      { id: 43, type: 'tf', question: 'المصروفات الرأسمالية تُستنفد خلال فترة مالية واحدة وتُدرج ضمن مصروفات قائمة الدخل.', correctBool: false, explanation: 'خطأ؛ المصروفات الرأسمالية غير مستنفدة وتستفيد منها المنشأة لعدة فترات فتُدرج ضمن الأصول في الميزانية وتُهلك.' },
+      { id: 44, type: 'tf', question: 'الكمبيالة هي أمر مكتوب من الساحب للمسحوب عليه بدفع مبلغ لأمر شخص ثالث بعد تاريخ محدد.', correctBool: true, explanation: 'صح؛ بينما الشيك يُدفع بمجرد الاطلاع، والسند الأذني تعهد من المدين للدائن.' },
+      { id: 45, type: 'tf', question: 'إذا سحب صاحب المنشأة بضاعة لاستخدامه الشخصي بسعر البيع، يُجعل حـ/ المبيعات دائناً.', correctBool: true, explanation: 'صح؛ ويكون الطرف المدين هو حـ/ المسحوبات (أما إذا سُحبت بالتكلفة فيُجعل حـ/ المشتريات دائناً).' },
+      { id: 46, type: 'tf', question: 'الترحيل هو نقل القيود من دفتر اليومية العامة إلى الحسابات المختصة بدفتر الأستاذ.', correctBool: true, explanation: 'صح؛ يلي ذلك ترصيد الحسابات لاستخراج أرصدتها.' },
+      { id: 47, type: 'tf', question: 'إذا تساوى الجانب المدين مع الجانب الدائن لحساب معين في دفتر الأستاذ يصبح الحساب مقفلاً بلا رصيد.', correctBool: true, explanation: 'صح؛ ويُسمى حساباً مقفلاً لعدم وجود رصيد مرحل.' },
+      { id: 48, type: 'tf', question: 'توازن ميزان المراجعة دليل قاطع على خلو الدفاتر من أي أخطاء محاسبية.', correctBool: false, explanation: 'خطأ؛ ميزان المراجعة أداة تحقق أولي فقط؛ فقد يتوازن رغم وجود أخطاء كالحذف الكلي أو الأخطاء الفنية.' },
+      { id: 49, type: 'tf', question: 'الأراضي لا تُهلك محاسبياً، بينما تُهلك المباني والآلات والسيارات.', correctBool: true, explanation: 'صح؛ الأراضي أصل ثابت غير قابل للإهلاك، وتُؤخذ في الاعتبار عند فصل قيمة المباني عن قيمة العقار.' },
+      { id: 50, type: 'tf', question: 'المصروف المقدم يمثل حقاً للمنشأة يظهر ضمن الأصول المتداولة، بينما المصروف المستحق يظهر ضمن الخصوم المتداولة.', correctBool: true, explanation: 'صح؛ وفقاً لأساس الاستحقاق في التسويات الختامية.' },
+
+      // ==================== 50 سؤال اختيار من متعدد ====================
+      { id: 51, type: 'mcq', question: 'ظهرت أسس القيد المزدوج في إيطاليا عام 1494م على يد:', options: ['جمعية المحاسبين الأمريكية', 'لوكا باشيلو', 'المعهد الأمريكي للمحاسبين', 'آدم سميث'], correctIndex: 1, explanation: 'لوكا باشيلو هو من وضع القواعد الأولى للقيد المزدوج في كتابه عام 1494م.' },
+      { id: 52, type: 'mcq', question: 'الفرع الذي يختص بقياس تكلفة المنتج والرقابة على عناصر التكلفة هو:', options: ['المحاسبة الحكومية', 'محاسبة التكاليف', 'المحاسبة القومية', 'المراجعة'], correctIndex: 1, explanation: 'محاسبة التكاليف تهدف لحصر وتحليل عناصر التكلفة لقياس تكلفة المنتج والرقابة عليه.' },
+      { id: 53, type: 'mcq', question: 'الفرع الذي يختص بحساب الدخل الخاضع للضريبة وفق القوانين واللوائح هو:', options: ['المحاسبة الضريبية', 'المحاسبة الإدارية', 'المحاسبة الاجتماعية', 'المحاسبة الدولية'], correctIndex: 0, explanation: 'المحاسبة الضريبية تُعنى بتحديد الوعاء الضريبي والدخل الخاضع للضريبة.' },
+      { id: 54, type: 'mcq', question: 'الوظيفة المحاسبية التي تعني عرض المعلومات المحاسبية في القوائم المالية هي:', options: ['التسجيل', 'التبويب', 'التلخيص', 'التوصيل'], correctIndex: 3, explanation: 'التوصيل هو إيصال مخرجات التشغيل المحاسبي للمستخدمين عبر القوائم المالية.' },
+      { id: 55, type: 'mcq', question: 'الفرض الذي يقضي بقياس الأنشطة الاقتصادية بوحدة نقدية متفق عليها هو:', options: ['الاستمرارية', 'وحدة القياس النقدي', 'الدورية', 'الإفصاح الشامل'], correctIndex: 1, explanation: 'النقود هي أداة القياس والتحليل المحاسبي المشتركة.' },
+      { id: 56, type: 'mcq', question: 'تقسيم عمر المنشأة إلى فترات مالية (شهرية، ربع سنوية، سنوية) يعبر عن فرض:', options: ['الوحدة الاقتصادية', 'الدورية', 'التكلفة التاريخية', 'المقابلة'], correctIndex: 1, explanation: 'فرض الدورية يتيح قياس الأداء وإعداد التقارير دورياً دون انتظار التصفية.' },
+      { id: 57, type: 'mcq', question: 'المبدأ الذي يربط بين المصروفات والإيرادات التي ساهمت في تحقيقها هو:', options: ['التكلفة التاريخية', 'المقابلة', 'وحدة القياس', 'الأهمية النسبية'], correctIndex: 1, explanation: 'مبدأ المقابلة يقتضي تحميل الفترة بالمصروفات المرتبطة بإيراداتها.' },
+      { id: 58, type: 'mcq', question: 'القيد المحاسبي الذي يوازن بين تكلفة الحصول على المعلومة ومنفعتها هو:', options: ['علاقة التكلفة مع العائد', 'الاعتراف بالإيراد', 'الاستمرارية', 'القيد المزدوج'], correctIndex: 0, explanation: 'يجب ألا تفوق تكلفة توفير المعلومات المنافع المتوقعة من استخدامها.' },
+      { id: 59, type: 'mcq', question: 'من أمثلة المستخدمين الخارجيين للمعلومات المحاسبية:', options: ['المديرون', 'الموظفون', 'المقرضون والمستثمرون', 'رؤساء الأقسام الداخلية'], correctIndex: 2, explanation: 'المستثمرون والمقرضون والعملاء والحكومات هم من المستخدمين الخارجيين.' },
+      { id: 60, type: 'mcq', question: 'الخاصية النوعية الأساسية التي تتطلب الاكتمال والحياد والخلو من الأخطاء هي:', options: ['القابلية للمقارنة', 'التوقيت المناسب', 'العرض الصادق', 'القابلية للفهم'], correctIndex: 2, explanation: 'العرض الصادق يعتمد على الاكتمال والحياد والخلو من الأخطاء.' },
+      { id: 61, type: 'mcq', question: 'من خصائص الجودة الثانوية (المعززة):', options: ['الملاءمة', 'العرض الصادق', 'القابلية للتحقق والتوقيت المناسب', 'الحياد'], correctIndex: 2, explanation: 'القابلية للتحقق والتوقيت المناسب والمقارنة والفهم خصائص ثانوية.' },
+      { id: 62, type: 'mcq', question: 'الموارد الاقتصادية المملوكة أو المسيطر عليها نتيجة أحداث ماضية ويتوقع نفعها مستقبلاً هي:', options: ['الخصوم', 'الأصول', 'الإيرادات', 'الخسائر'], correctIndex: 1, explanation: 'هذا هو تعريف الأصول في إطار مفاهيم القوائم المالية.' },
+      { id: 63, type: 'mcq', question: 'من أمثلة الأصول الثابتة غير الملموسة:', options: ['الأراضي', 'السيارات', 'الشهرة وبراءات الاختراع', 'الخزينة'], correctIndex: 2, explanation: 'الشهرة وبراءات الاختراع والعلامات التجارية أصول ثابتة غير ملموسة.' },
+      { id: 64, type: 'mcq', question: 'من أمثلة الالتزامات (الخصوم) المتداولة:', options: ['قروض طويلة الأجل', 'الدائنون وأوراق الدفع', 'رأس المال', 'الأثاث'], correctIndex: 1, explanation: 'الدائنون وأوراق الدفع والقروض قصيرة الأجل التزامات قصيرة الأجل.' },
+      { id: 65, type: 'mcq', question: 'إذا بلغ مجموع الخصوم طويلة الأجل 100,000 ج والخصوم المتداولة 50,000 ج وحقوق الملكية 30,000 ج، فإن مجموع الأصول يساوي:', options: ['150,000 ج', '130,000 ج', '180,000 ج', '80,000 ج'], correctIndex: 2, explanation: 'الأصول = الخصوم (100,000 + 50,000) + حقوق الملكية (30,000) = 180,000 ج.' },
+      { id: 66, type: 'mcq', question: 'إذا كانت الأصول 100,000 ج والخصوم 20,000 ج، فإن حقوق الملكية تساوي:', options: ['120,000 ج', '80,000 ج', '20,000 ج', '100,000 ج'], correctIndex: 1, explanation: 'حقوق الملكية = الأصول - الخصوم = 100,000 - 20,000 = 80,000 ج.' },
+      { id: 67, type: 'mcq', question: 'من الدفاتر التجارية الإلزامية وفق قانون الدفاتر التجارية:', options: ['دفتر المسودة', 'دفتر اليومية العامة والجرد والمراسلات', 'الدفاتر البيانية', 'دفاتر الأستاذ المساعدة فقط'], correctIndex: 1, explanation: 'اليومية العامة والجرد والمراسلات من الدفاتر الإلزامية قانوناً.' },
+      { id: 68, type: 'mcq', question: 'القائمة المالية التي تقيس التدفقات النقدية الداخلة والخارجة خلال فترة هي:', options: ['قائمة المركز المالي', 'قائمة التدفق النقدي', 'قائمة حقوق الملكية', 'ميزان المراجعة'], correctIndex: 1, explanation: 'قائمة التدفق النقدي توضح مصادر واستخدامات النقد والتغير فيه.' },
+      { id: 69, type: 'mcq', question: 'عند شراء سيارة على الحساب بمبلغ 40,000 ج، يكون أثر العملية على معادلة المركز المالي:', options: ['زيادة أصل (السيارات) ونقص أصل آخر', 'زيادة أصل (السيارات) وزيادة خصم (الدائنون)', 'نقص أصل ونقص خصم', 'لا أثر لها'], correctIndex: 1, explanation: 'أثر طردي على جانبي المعادلة بزيادة السيارات وزيادة الدائنين بـ 40,000 ج.' },
+      { id: 70, type: 'mcq', question: 'عند سداد دين للدائنين نقداً بمبلغ 10,000 ج، فإن الأثر على معادلة المركز المالي:', options: ['زيادة أصل وزيادة خصم', 'نقص أصل (الخزينة) ونقص خصم (الدائنون)', 'زيادة خصم ونقص خصم آخر', 'زيادة حقوق الملكية'], correctIndex: 1, explanation: 'نقص في أصل (الخزينة) يقابله نقص في خصم (الدائنون) بنفس القيمة.' },
+      { id: 71, type: 'mcq', question: 'إذا زادت الأصول أو المصروفات فإنها تُسجل في الجانب:', options: ['الدائن', 'المدين', 'لا تُسجل', 'يُسجل نصفها في المدين'], correctIndex: 1, explanation: 'الأصول والمصروفات طبيعتها مدينة وتزيد في الجانب المدين.' },
+      { id: 72, type: 'mcq', question: 'عند شراء بضاعة على الحساب من سعيد بمبلغ 7,000 ج (في ظل الجرد الدوري) يكون القيد:', options: ['7,000 من حـ/ سعيد إلى حـ/ المشتريات', '7,000 من حـ/ المشتريات إلى حـ/ سعيد', '7,000 من حـ/ الخزينة إلى حـ/ سعيد', '7,000 من حـ/ المبيعات إلى حـ/ الخزينة'], correctIndex: 1, explanation: 'المشتريات مدينة لأنها تزيد، وسعيد دائن لزيادة الالتزام عليه.' },
+      { id: 73, type: 'mcq', question: 'عند بدء النشاط التجاري برأس مال 4,000 ج أودع بالبنك يكون القيد:', options: ['4,000 من حـ/ رأس المال إلى حـ/ البنك', '4,000 من حـ/ النقدية بالبنك إلى حـ/ رأس المال', '4,000 من حـ/ الخزينة إلى حـ/ رأس المال', '4,000 من حـ/ المشتريات إلى حـ/ رأس المال'], correctIndex: 1, explanation: 'البنك أصل زاد فصار مديناً، ورأس المال حق ملكية زاد فصار دائناً.' },
+      { id: 74, type: 'mcq', question: 'عند سحب صاحب المنشأة بضاعة لاستخدامه الشخصي بسعر التكلفة فإن الطرف الدائن هو:', options: ['حـ/ المبيعات', 'حـ/ المشتريات', 'حـ/ المسحوبات', 'حـ/ رأس المال'], correctIndex: 1, explanation: 'المسحوبات مدينة، وعند التقييم بالتكلفة يُجعل حـ/ المشتريات دائناً.' },
+      { id: 75, type: 'mcq', question: 'عند سحب بضاعة لاستخدامه الشخصي بسعر البيع يكون الطرف الدائن:', options: ['حـ/ المشتريات', 'حـ/ المبيعات', 'حـ/ الخزينة', 'حـ/ الدائنون'], correctIndex: 1, explanation: 'عند التقييم بسعر البيع يُجعل حـ/ المبيعات دائناً وحـ/ المسحوبات مديناً.' },
+      { id: 76, type: 'mcq', question: 'عند رد عميل (كشركة هجير) بضاعة مباعة له بقيمة 500 ج لعدم مطابقتها للمواصفات، يكون القيد في دفاتر البائع (جرد دوري):', options: ['500 من حـ/ المبيعات إلى حـ/ شركة هجير', '500 من حـ/ مردودات المبيعات إلى حـ/ شركة هجير', '500 من حـ/ شركة هجير إلى حـ/ مردودات المبيعات', '500 من حـ/ الخزينة إلى حـ/ المبيعات'], correctIndex: 1, explanation: 'مردودات المبيعات مدينة وتنقص مديونية العميل بجعله دائناً.' },
+      { id: 77, type: 'mcq', question: 'عند دفع إيجار محل بمبلغ 500 ج نقداً يكون القيد السليم:', options: ['500 من حـ/ المسحوبات إلى حـ/ النقدية', '500 من حـ/ المصروفات (إيجار) إلى حـ/ النقدية', '500 من حـ/ النقدية إلى حـ/ المصروفات', '500 من حـ/ الإيرادات إلى حـ/ النقدية'], correctIndex: 1, explanation: 'الإيجار مصروف مدين والنقدية أصل نقص فصار دائناً.' },
+      { id: 78, type: 'mcq', question: 'عند شراء معدات بمبلغ 80,000 ج بكمبيالة تستحق بعد شهرين يكون القيد:', options: ['80,000 من حـ/ المعدات إلى حـ/ أوراق الدفع', '80,000 من حـ/ أوراق القبض إلى حـ/ المعدات', '80,000 من حـ/ المعدات إلى حـ/ الخزينة', '80,000 من حـ/ المشتريات إلى حـ/ أوراق الدفع'], correctIndex: 0, explanation: 'المعدات أصل ثابت مدين، والكمبيالة المستحقة على المنشأة تُعد ورقة دفع دائنة.' },
+      { id: 79, type: 'mcq', question: 'عند تحصيل إيرادات أوراق مالية بمبلغ 1,000 ج نقداً يكون القيد:', options: ['1,000 من حـ/ إيرادات أوراق مالية إلى حـ/ النقدية', '1,000 من حـ/ النقدية إلى حـ/ إيرادات أوراق مالية', '1,000 من حـ/ الأوراق المالية إلى حـ/ المعدات', 'لا يُسجل'], correctIndex: 1, explanation: 'النقدية زادت فصارت مدينة، وإيرادات الأوراق المالية إيراد دائن.' },
+      { id: 80, type: 'mcq', question: 'نقل القيود من دفتر اليومية إلى الحسابات المختصة بدفتر الأستاذ يُسمى:', options: ['الترصيد', 'الترحيل', 'التسوية', 'الإقفال'], correctIndex: 1, explanation: 'الترحيل هو نقل بنود اليومية إلى صفحات الحسابات بدفتر الأستاذ.' },
+      { id: 81, type: 'mcq', question: 'إذا كان مجموع الجانب المدين لحساب أكبر من مجموعه الدائن، فإن الرصيد يكون:', options: ['رصيداً دائناً', 'رصيداً مديناً', 'حساباً مقفلاً', 'إيراداً مقدماً'], correctIndex: 1, explanation: 'يكون الرصيد مديناً إذا زاد مجموع المدين عن الدائن.' },
+      { id: 82, type: 'mcq', question: 'الحسابات التي تمثل الأشخاص الطبيعيين أو الاعتباريين المتعاملين مع المنشأة تُسمى حسابات:', options: ['وهمية', 'حقيقية', 'شخصية', 'نظامية'], correctIndex: 2, explanation: 'الحسابات الشخصية تخص الأفراد والمنشآت والجهات ذات الذمة المالية.' },
+      { id: 83, type: 'mcq', question: 'حسابات الإيرادات والمصروفات تُصنف ضمن الحسابات:', options: ['الشخصية', 'الوهمية', 'الحقيقية الملموسة', 'الأصول الثابتة'], correctIndex: 1, explanation: 'الحسابات الوهمية تشمل الإيرادات والمصروفات التي تقفل في حسابات النتيجة.' },
+      { id: 84, type: 'mcq', question: 'يُعد ميزان المراجعة غالباً في صورة:', options: ['دفتر إجباري', 'بيان أو قائمة بأرصدة أو مجاميع الحسابات', 'حساب في دفتر الأستاذ', 'عقد تجاري'], correctIndex: 1, explanation: 'ميزان المراجعة بيان أو قائمة وليس دفتراً ولا حساباً مستقلاً.' },
+      { id: 85, type: 'mcq', question: 'النوع الأكثر شيوعاً لميزان المراجعة المعدل في معظم المنشآت هو ميزان المراجعة:', options: ['بالمجاميع فقط', 'بالأرصدة', 'اليومي فقط', 'الإحصائي'], correctIndex: 1, explanation: 'ميزان المراجعة بالأرصدة شائع لأنه يوضح مراكز الحسابات ويمهد للقوائم المالية.' },
+      { id: 86, type: 'mcq', question: 'حذف عملية مالية بالكامل من دفتر اليومية يُعد خطأً:', options: ['يُظهر عدم توازن ميزان المراجعة', 'لا يؤثر على توازن ميزان المراجعة', 'يجعل ميزان المراجعة دائناً فقط', 'يغير طبيعة الأصول'], correctIndex: 1, explanation: 'الحذف الكلي يترك الطرفين المدين والدائن متساويين في الميزان رغم خطأ عدم التسجيل.' },
+      { id: 87, type: 'mcq', question: 'شراء آلات على الحساب بـ 400,000 ج وتسجيلها في حـ/ المشتريات يُعد خطأً:', options: ['حسابياً', 'فنيّاً', 'في الترصيد', 'في الترحيل فقط'], correctIndex: 1, explanation: 'الخلط بين أصل ثابت (آلات) ومصروف/بضاعة (مشتريات) يُعد خطأً فنياً.' },
+      { id: 88, type: 'mcq', question: 'عند اكتشاف فرق في ميزان المراجعة بعد انتهاء الفترة ولم يُعرف سببه فوراً، يُوسَّط حساب:', options: ['حـ/ المعلق', 'حـ/ المبيعات', 'حـ/ الدائنون', 'حـ/ رأس المال'], correctIndex: 0, explanation: 'يُوسَّط حـ/ المعلق ليعالج الفرق مؤقتاً حتى يُكتشف الخطأ.' },
+      { id: 89, type: 'mcq', question: 'يهدف حساب المتاجرة في المنشآت التجارية إلى تحديد:', options: ['صافي التدفق النقدي', 'مجمل الربح أو مجمل الخسارة', 'حقوق المساهمين', 'الضرائب المستحقة'], correctIndex: 1, explanation: 'حساب المتاجرة يبيّن نتيجة الشراء والبيع من مجمل ربح أو خسارة.' },
+      { id: 90, type: 'mcq', question: 'المعادلة الصحيحة لمجمل الربح أو الخسارة هي:', options: ['صافي المبيعات - تكلفة البضاعة المباعة', 'المشتريات + المبيعات', 'الأصول - الخصوم', 'الإيرادات + المصروفات'], correctIndex: 0, explanation: 'مجمل الربح (أو الخسارة) يساوي صافي المبيعات مطروحاً منه تكلفة البضاعة المباعة.' },
+      { id: 91, type: 'mcq', question: 'تُقوَّم بضاعة آخر المدة في حساب المتاجرة والميزانية وفقاً لقاعدة:', options: ['سعر السوق دائماً', 'التكلفة أو السوق أيهما أقل (الحيطة والحذر)', 'أعلى سعر بيع متوقع', 'القيمة الدفترية للأصول الثابتة'], correctIndex: 1, explanation: 'يُؤخذ بالأقل بين التكلفة وسعر السوق تطبيقاً لمبدأ التحفظ/الحيطة والحذر.' },
+      { id: 92, type: 'mcq', question: 'تُقفل بنود المصروفات والإيرادات التي لم تُقفل في حساب المتاجرة في حساب:', options: ['المتاجرة', 'الأرباح والخسائر (أو قائمة الدخل)', 'المعلق', 'الجرد'], correctIndex: 1, explanation: 'حـ/ الأرباح والخسائر يُقفل فيه باقي الإيرادات والمصروفات لاستخراج صافي الربح أو الخسارة.' },
+      { id: 93, type: 'mcq', question: 'تُضاف الحسابات الختامية في المنشآت الصناعية بحساب:', options: ['التشغيل', 'التوزيع فقط', 'المراسلات', 'المسودة'], correctIndex: 0, explanation: 'المنشآت الصناعية تضيف حساب التشغيل بجانب حسابي المتاجرة والأرباح والخسائر.' },
+      { id: 94, type: 'mcq', question: 'إذا كانت قيمة عقار 500,000 ج والأراضي 100,000 ج ومعدل إهلاك المباني 5% بالقسط المتناقص ومجمع إهلاك المباني السابق 80,000 ج، فإن إهلاك المباني للسنة يساوي:', options: ['25,000 ج', '20,000 ج', '16,000 ج', '5,000 ج'], correctIndex: 2, explanation: 'قيمة المباني = 500,000 - 100,000 = 400,000 ج، والقيمة الدفترية بعد مجمع الإهلاك = 400,000 - 80,000 = 320,000 ج، و320,000 × 5% = 16,000 ج.' },
+      { id: 95, type: 'mcq', question: 'المصروف الذي يخص الفترة المالية الحالية ولم يُدفع بعد يُسمى مصروفاً:', options: ['مقدماً', 'مستحقاً', 'رأسمالياً', 'معلقاً'], correctIndex: 1, explanation: 'المصروف المستحق يخص الفترة الحالية ولم يُسدد حتى نهايتها.' },
+      { id: 96, type: 'mcq', question: 'قيد تسوية المصروف المستحق هو:', options: ['من حـ/ المصروف المستحق إلى حـ/ المصروف', 'من حـ/ المصروف إلى حـ/ المصروف المستحق', 'من حـ/ الخزينة إلى حـ/ المصروف', 'من حـ/ رأس المال إلى حـ/ المصروف'], correctIndex: 1, explanation: 'يُجعل المصروف مديناً بما يخص الفترة وتُجعل المصروفات المستحقة دائنة كالتزام.' },
+      { id: 97, type: 'mcq', question: 'المصروف المقدم يظهر في قائمة المركز المالي ضمن:', options: ['الخصوم المتداولة', 'الأصول المتداولة', 'الأصول الثابتة غير الملموسة', 'حقوق الملكية'], correctIndex: 1, explanation: 'المصروف المقدم يمثل منفعة/حقاً مستقبلياً يظهر ضمن الأصول المتداولة.' },
+      { id: 98, type: 'mcq', question: 'الإيراد الذي تم اكتسابه خلال الفترة ولم يُحصَّل بعد يُعد إيراداً:', options: ['مقدماً', 'مستحقاً', 'إيراداً مؤجلاً دائناً', 'خسارة رأسمالية'], correctIndex: 1, explanation: 'الإيراد المستحق يخص الفترة ولم يُحصَّل نقداً بعد.' },
+      { id: 99, type: 'mcq', question: 'قيد تسوية الإيراد المقدم (المحصَّل ويخص فترة قادمة) هو:', options: ['من حـ/ الإيراد المقدم إلى حـ/ الإيراد', 'من حـ/ الإيراد إلى حـ/ الإيراد المقدم', 'من حـ/ الخزينة إلى حـ/ الإيراد المقدم', 'من حـ/ الإيراد المستحق إلى حـ/ الإيراد'], correctIndex: 1, explanation: 'يُخفَّض حساب الإيراد بجعله مديناً ويُثبت الالتزام في حـ/ الإيرادات المقدمة دائناً.' },
+      { id: 100, type: 'mcq', question: 'يظهر الإيراد المقدم في قائمة المركز المالي ضمن:', options: ['الأصول المتداولة', 'الخصوم المتداولة', 'الأصول الثابتة', 'الإيرادات الأخرى'], correctIndex: 1, explanation: 'يُعد الإيراد المقدم التزاماً بأداء خدمة أو تسليم منفعة في فترة لاحقة فيظهر في الخصوم المتداولة.' }
+    ];
+
+    /**
+     * حالة التطبيق التفاعلية (State)
+     */
+    const appState = {
+      currentFilter: 'all', // 'all' | 'tf' | 'mcq'
+      searchQuery: '',
+      summarySearchQuery: '',
+      currentFocusIndex: 0,
+      userAnswers: {}, // { [questionId]: { choice: boolean | number, isCorrect: boolean } }
+      revealedExplanations: {} // { [questionId]: boolean }
+    };
+
+    /**
+     * عرض إشعار لطيف ومؤقت دون استخدام alert()
+     */
+    function showToast(message) {
+      const toast = document.getElementById('toastBanner');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2600);
+    }
+
+    /**
+     * نسخ رقم الواتساب إلى الحافظة بشكل متوافق مع الإطارات المضمنة
+     */
+    function copyPhoneNumber(phone) {
+      const tempInput = document.createElement('input');
+      tempInput.value = phone;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(`تم نسخ الرقم ${phone} بنجاح`);
+      } catch (err) {
+        showToast(`رقم التواصل: ${phone}`);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    /**
+     * إنشاء شرارات وجزيئات برجندية وذهبية خفيفة في الخلفية
+     */
+    function initSparkles() {
+      const container = document.getElementById('sparklesContainer');
+      if (!container) return;
+
+      const count = 24;
+      const palette = [
+        'rgba(212, 163, 115, 0.55)',
+        'rgba(230, 190, 138, 0.45)',
+        'rgba(158, 42, 71, 0.65)',
+        'rgba(114, 18, 45, 0.5)'
+      ];
+
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'sparkle-dot';
+        const size = (Math.random() * 4.5 + 2.5).toFixed(1);
+        const left = (Math.random() * 100).toFixed(2);
+        const duration = (Math.random() * 14 + 12).toFixed(1);
+        const delay = -(Math.random() * 16).toFixed(1);
+        const color = palette[i % palette.length];
+
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${left}vw`;
+        dot.style.backgroundColor = color;
+        dot.style.boxShadow = `0 0 ${Number(size) * 2.5}px ${color}`;
+        dot.style.animationDuration = `${duration}s`;
+        dot.style.animationDelay = `${delay}s`;
+
+        container.appendChild(dot);
+      }
+    }
+
+    /**
+     * تصفية الملخصات حسب البحث وعرض بطاقاتها
+     */
+    function handleSummarySearch(value) {
+      appState.summarySearchQuery = value;
+      renderSummariesGrid();
+    }
+
+    function getFilteredSummaries() {
+      const q = appState.summarySearchQuery.trim().toLowerCase();
+      return SUMMARIES_DATA.map((item, idx) => ({ item, idx })).filter(({ item }) => {
+        if (!q) return true;
+        return (
+          item.title.toLowerCase().includes(q) ||
+          item.tag.toLowerCase().includes(q) ||
+          item.summary.toLowerCase().includes(q) ||
+          item.points.some((pt) => pt.toLowerCase().includes(q))
+        );
+      });
+    }
+
+    /**
+     * عرض بطاقات قسم الملخصات
+     */
+    function renderSummariesGrid() {
+      const grid = document.getElementById('summariesGrid');
+      if (!grid) return;
+
+      const filtered = getFilteredSummaries();
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full luxury-card rounded-2xl p-8 text-center space-y-2">
+            <div class="text-lg font-extrabold text-goldSoft">لا توجد ملخصات مطابقة لبحثك الحالي</div>
+            <p class="text-sm text-mutedSand">جرّب كلمة أخرى مثل: الفروض، اليومية، الأستاذ، المراجعة، الاستحقاق.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(({ item, idx }) => `
+        <article
+          onclick="openSummaryModal(${idx})"
+          role="button"
+          tabindex="0"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSummaryModal(${idx});}"
+          class="luxury-card rounded-2xl p-5 flex flex-col justify-between cursor-pointer group"
+        >
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-burgundyDeep/85 text-goldSoft border border-champagne/25">
+                ${item.tag}
+              </span>
+              <span class="text-xs font-bold text-mutedSand">0${idx + 1}</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-sandLight group-hover:text-goldSoft transition leading-snug">
+              ${item.title}
+            </h3>
+            <p class="text-xs sm:text-sm text-mutedSand leading-relaxed">
+              ${item.summary}
+            </p>
+          </div>
+
+          <div class="mt-5 pt-3 border-t border-champagne/15 flex items-center justify-between text-xs font-extrabold text-champagne group-hover:text-goldSoft">
+            <span>فتح الملخص التفصيلي</span>
+            <span class="transition-transform group-hover:-translate-x-1">←</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    /**
+     * فتح نافذة تعرض جميع فصول الملخصات كدليل شامل سريع
+     */
+    function expandAllSummariesModal() {
+      document.getElementById('modalBadge').textContent = 'الدليل الشامل للملخصات';
+      document.getElementById('modalTitle').textContent = 'ملخص جميع الفصول المتاحة في المنهج';
+      document.getElementById('modalSubtitle').textContent = 'مراجعة سريعة منظمة للأبواب الثلاثة وفصولها المتاحة في ملف مبادئ المحاسبة المالية.';
+
+      document.getElementById('modalBody').innerHTML = `
+        <div class="space-y-4">
+          ${SUMMARIES_DATA.map((ch, idx) => `
+            <div class="p-4 rounded-2xl bg-royalBlack/80 border border-champagne/25 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold text-goldSoft">${ch.tag}</span>
+                <span class="text-xs text-mutedSand font-bold">#${idx + 1}</span>
+              </div>
+              <h4 class="text-base font-extrabold text-sandLight">${ch.title}</h4>
+              <p class="text-xs sm:text-sm text-mutedSand leading-relaxed">${ch.summary}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      showModal();
+    }
+
+    /**
+     * فتح نافذة تفاصيل ملخص فصل
+     */
+    function openSummaryModal(index) {
+      const item = SUMMARIES_DATA[index];
+      if (!item) return;
+
+      document.getElementById('modalBadge').textContent = item.tag;
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalSubtitle').textContent = item.summary;
+
+      document.getElementById('modalBody').innerHTML = `
+        <div class="space-y-3">
+          ${item.points.map((pt, pIdx) => `
+            <div class="p-4 rounded-2xl bg-royalBlack/75 border border-champagne/20 flex items-start gap-3">
+              <span class="w-6 h-6 rounded-lg bg-burgundyDeep text-goldSoft border border-champagne/30 text-xs font-black flex items-center justify-center flex-shrink-0 mt-0.5">
+                ${pIdx + 1}
+              </span>
+              <p class="text-sandLight/95 text-sm sm:text-base leading-relaxed">${pt}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      showModal();
+    }
+
+    /**
+     * عرض بطاقات قسم أهم الأجزاء والأشكال التطبيقية
+     */
+    function renderFocusGrid() {
+      const grid = document.getElementById('focusGrid');
+      if (!grid) return;
+
+      grid.innerHTML = FOCUS_ITEMS_DATA.map((item, idx) => `
+        <article
+          onclick="openFocusModal(${idx})"
+          role="button"
+          tabindex="0"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openFocusModal(${idx});}"
+          class="luxury-card rounded-2xl p-5 flex flex-col justify-between cursor-pointer group"
+        >
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-burgundyAccent/25 text-goldSoft border border-champagne/30">
+                ${item.badge}
+              </span>
+              <span class="text-xs font-bold text-champagne/80">#${idx + 1}</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-extrabold text-sandLight group-hover:text-goldSoft transition leading-snug">
+              ${item.title}
+            </h3>
+            <p class="text-xs sm:text-sm text-mutedSand leading-relaxed">
+              ${item.summary}
+            </p>
+          </div>
+
+          <div class="mt-5 pt-3 border-t border-champagne/15 flex items-center justify-between text-xs font-extrabold text-goldSoft">
+            <span>عرض الشرح والمثال التطبيقي</span>
+            <span class="transition-transform group-hover:-translate-x-1">←</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    /**
+     * فتح نافذة تفاصيل محور من قسم أهم الأجزاء مع المثال التطبيقي والجدول التوضيحي
+     */
+    function openFocusModal(index) {
+      const item = FOCUS_ITEMS_DATA[index];
+      if (!item) return;
+
+      document.getElementById('modalBadge').textContent = item.badge;
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalSubtitle').textContent = item.summary;
+
+      const tableHtml = item.tableData
+        ? `
+          <div class="overflow-x-auto rounded-2xl border border-champagne/30 bg-royalBlack/85">
+            <table class="w-full text-right text-xs sm:text-sm border-collapse">
+              <thead>
+                <tr class="bg-burgundyDeep/80 text-goldSoft border-b border-champagne/25">
+                  ${item.tableData.headers.map((h) => `<th class="px-3.5 py-2.5 font-extrabold">${h}</th>`).join('')}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-champagne/15 text-sandLight/95">
+                ${item.tableData.rows.map((row) => `
+                  <tr>
+                    ${row.map((cell) => `<td class="px-3.5 py-2.5">${cell}</td>`).join('')}
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `
+        : '';
+
+      document.getElementById('modalBody').innerHTML = `
+        <div class="p-4 sm:p-5 rounded-2xl bg-royalBlack/80 border border-champagne/25 space-y-2">
+          <div class="text-xs font-extrabold text-champagne">الشرح والتوضيح المحاسبي</div>
+          <p class="text-sandLight leading-relaxed">${item.explanation}</p>
+        </div>
+        ${tableHtml}
+        <div class="p-4 sm:p-5 rounded-2xl bg-burgundyDark/55 border border-champagne/35 space-y-2">
+          <div class="text-xs font-extrabold text-goldSoft">مثال تطبيقي / شكل عملي</div>
+          <p class="text-sandLight/95 font-medium leading-relaxed">${item.example}</p>
+        </div>
+      `;
+
+      showModal();
+    }
+
+    function showModal() {
+      const modal = document.getElementById('detailModal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById('detailModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    /**
+     * التنقل السلس إلى أي قسم في المنصة
+     */
+    function navigateToSection(sectionId) {
+      const target = document.getElementById(sectionId);
+      if (!target) return;
+      const y = target.getBoundingClientRect().top + window.pageYOffset - 88;
+      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    }
+
+    /**
+     * تصفية الأسئلة حسب النوع والبحث النصي
+     */
+    function getFilteredQuestions() {
+      const q = appState.searchQuery.trim().toLowerCase();
+      return QUESTIONS_DATA.filter((item) => {
+        const matchesType = appState.currentFilter === 'all' || item.type === appState.currentFilter;
+        if (!matchesType) return false;
+        if (!q) return true;
+        const inQuestion = item.question.toLowerCase().includes(q);
+        const inExplanation = item.explanation.toLowerCase().includes(q);
+        const inOptions = Array.isArray(item.options) && item.options.some((opt) => opt.toLowerCase().includes(q));
+        return inQuestion || inExplanation || inOptions;
+      });
+    }
+
+    /**
+     * تحديث مظهر أزرار تصفية الأسئلة
+     */
+    function updateFilterButtonsUI() {
+      const activeClasses = ['bg-gradient-to-l', 'from-champagne', 'to-goldSoft', 'text-royalBlack'];
+      const inactiveClasses = ['bg-royalBlack/80', 'text-sandLight', 'border', 'border-champagne/25', 'hover:border-champagne/60'];
+
+      const buttons = {
+        all: document.getElementById('filter-all'),
+        tf: document.getElementById('filter-tf'),
+        mcq: document.getElementById('filter-mcq')
+      };
+
+      Object.entries(buttons).forEach(([key, btn]) => {
+        if (!btn) return;
+        btn.classList.remove(...activeClasses, ...inactiveClasses);
+        if (key === appState.currentFilter) {
+          btn.classList.add(...activeClasses);
+        } else {
+          btn.classList.add(...inactiveClasses);
+        }
+      });
+    }
+
+    /**
+     * تعبئة قائمة الانتقال السريع لأرقام الأسئلة (1 إلى 100)
+     */
+    function populateQuickJumpSelect() {
+      const select = document.getElementById('quickJumpSelect');
+      if (!select) return;
+      select.innerHTML = QUESTIONS_DATA.map((q) => {
+        const labelType = q.type === 'tf' ? 'صح/خطأ' : 'اختيار';
+        return `<option value="${q.id}">سؤال ${q.id} (${labelType})</option>`;
+      }).join('');
+    }
+
+    /**
+     * تغيير نوع التصفية (الكل / صح وخطأ / اختيار من متعدد)
+     */
+    function setQuestionFilter(filterType) {
+      appState.currentFilter = filterType;
+      appState.currentFocusIndex = 0;
+      updateFilterButtonsUI();
+      renderQuestionsList();
+    }
+
+    /**
+     * البحث في الأسئلة أثناء الكتابة
+     */
+    function handleQuestionSearch(value) {
+      appState.searchQuery = value;
+      appState.currentFocusIndex = 0;
+      renderQuestionsList();
+    }
+
+    /**
+     * التنقل بين الأسئلة المفلترة (السابق / التالي)
+     */
+    function stepQuestionIndex(delta) {
+      const filtered = getFilteredQuestions();
+      if (filtered.length === 0) return;
+      appState.currentFocusIndex = (appState.currentFocusIndex + delta + filtered.length) % filtered.length;
+      const targetQ = filtered[appState.currentFocusIndex];
+      const select = document.getElementById('quickJumpSelect');
+      if (select && targetQ) select.value = String(targetQ.id);
+      renderQuestionsList(true);
+    }
+
+    /**
+     * الانتقال المباشر إلى سؤال معين برقم ID
+     */
+    function jumpToQuestionById(questionId) {
+      const q = QUESTIONS_DATA.find((item) => item.id === questionId);
+      if (!q) return;
+
+      if (appState.currentFilter !== 'all' && appState.currentFilter !== q.type) {
+        appState.currentFilter = 'all';
+        updateFilterButtonsUI();
+      }
+
+      const filtered = getFilteredQuestions();
+      const idx = filtered.findIndex((item) => item.id === questionId);
+      appState.currentFocusIndex = idx >= 0 ? idx : 0;
+      renderQuestionsList(true);
+    }
+
+    /**
+     * تسجيل إجابة سؤال صح أو خطأ
+     */
+    function answerTrueFalse(questionId, choiceBool) {
+      const q = QUESTIONS_DATA.find((item) => item.id === questionId);
+      if (!q) return;
+      appState.userAnswers[questionId] = {
+        choice: choiceBool,
+        isCorrect: choiceBool === q.correctBool
+      };
+      appState.revealedExplanations[questionId] = true;
+      updateScoreBadges();
+      renderQuestionsList();
+    }
+
+    /**
+     * تسجيل إجابة سؤال اختيار من متعدد
+     */
+    function answerMcq(questionId, optionIdx) {
+      const q = QUESTIONS_DATA.find((item) => item.id === questionId);
+      if (!q) return;
+      appState.userAnswers[questionId] = {
+        choice: optionIdx,
+        isCorrect: optionIdx === q.correctIndex
+      };
+      appState.revealedExplanations[questionId] = true;
+      updateScoreBadges();
+      renderQuestionsList();
+    }
+
+    /**
+     * تبديل إظهار أو إخفاء الحل والتعليل لسؤال واحد
+     */
+    function toggleExplanation(questionId) {
+      appState.revealedExplanations[questionId] = !appState.revealedExplanations[questionId];
+      renderQuestionsList();
+    }
+
+    /**
+     * إظهار أو إخفاء جميع الحلول والتعليلات دفعة واحدة
+     */
+    function toggleAllExplanations() {
+      const filtered = getFilteredQuestions();
+      if (filtered.length === 0) return;
+
+      const allShown = filtered.every((q) => Boolean(appState.revealedExplanations[q.id]));
+      filtered.forEach((q) => {
+        appState.revealedExplanations[q.id] = !allShown;
+      });
+      renderQuestionsList();
+      showToast(allShown ? 'تم إخفاء الحلول والتعليلات' : 'تم إظهار الحلول والتعليلات');
+    }
+
+    /**
+     * تحديث عداد الأسئلة المجاب عليها والنتيجة والنسبة المئوية
+     */
+    function updateScoreBadges() {
+      const entries = Object.values(appState.userAnswers);
+      const answeredCount = entries.length;
+      const correctCount = entries.filter((e) => e.isCorrect).length;
+      const pct = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+
+      const answeredEl = document.getElementById('answeredCountBadge');
+      const scoreEl = document.getElementById('scoreBadge');
+      const pctEl = document.getElementById('percentageBadge');
+      if (answeredEl) answeredEl.textContent = String(answeredCount);
+      if (scoreEl) scoreEl.textContent = `${correctCount} / ${answeredCount || 0}`;
+      if (pctEl) pctEl.textContent = `${pct}%`;
+    }
+
+    /**
+     * إعادة ضبط إجابات بنك الأسئلة
+     */
+    function resetQuizProgress() {
+      appState.userAnswers = {};
+      appState.revealedExplanations = {};
+      appState.currentFocusIndex = 0;
+      updateScoreBadges();
+      renderQuestionsList();
+    }
+
+    /**
+     * رسم قائمة الأسئلة مع إبراز السؤال المحدد حالياً
+     */
+    function renderQuestionsList(scrollToActive = false) {
+      const container = document.getElementById('questionsListContainer');
+      if (!container) return;
+
+      const filtered = getFilteredQuestions();
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="luxury-card rounded-2xl p-8 text-center space-y-2">
+            <div class="text-lg font-extrabold text-goldSoft">لا توجد أسئلة مطابقة لبحثك الحالي</div>
+            <p class="text-sm text-mutedSand">جرّب كلمة بحث أخرى أو اختر "الكل (100)" لعرض جميع الأسئلة.</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (appState.currentFocusIndex >= filtered.length) {
+        appState.currentFocusIndex = 0;
+      }
+
+      const activeQuestion = filtered[appState.currentFocusIndex];
+
+      container.innerHTML = filtered.map((q) => {
+        const isActive = activeQuestion && activeQuestion.id === q.id;
+        const userAns = appState.userAnswers[q.id];
+        const showExp = Boolean(appState.revealedExplanations[q.id]);
+
+        const typeBadge =
+          q.type === 'tf'
+            ? '<span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-burgundyDeep text-goldSoft border border-champagne/25">صح وخطأ</span>'
+            : '<span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-burgundyAccent/25 text-goldSoft border border-champagne/30">اختيار من متعدد</span>';
+
+        let optionsHtml = '';
+        if (q.type === 'tf') {
+          const trueBtnClass =
+            userAns && userAns.choice === true
+              ? userAns.isCorrect
+                ? 'bg-emerald-900/70 border-emerald-400 text-emerald-200'
+                : 'bg-rose-950/80 border-rose-400 text-rose-200'
+              : 'bg-royalBlack/80 border-champagne/25 text-sandLight hover:border-champagne/70';
+
+          const falseBtnClass =
+            userAns && userAns.choice === false
+              ? userAns.isCorrect
+                ? 'bg-emerald-900/70 border-emerald-400 text-emerald-200'
+                : 'bg-rose-950/80 border-rose-400 text-rose-200'
+              : 'bg-royalBlack/80 border-champagne/25 text-sandLight hover:border-champagne/70';
+
+          optionsHtml = `
+            <div class="grid grid-cols-2 gap-3 mt-4">
+              <button
+                type="button"
+                onclick="answerTrueFalse(${q.id}, true)"
+                class="px-4 py-2.5 rounded-xl border text-sm font-extrabold transition ${trueBtnClass}"
+              >
+                ✓ صح
+              </button>
+              <button
+                type="button"
+                onclick="answerTrueFalse(${q.id}, false)"
+                class="px-4 py-2.5 rounded-xl border text-sm font-extrabold transition ${falseBtnClass}"
+              >
+                ✕ خطأ
+              </button>
+            </div>
+          `;
+        } else {
+          const letters = ['أ', 'ب', 'ج', 'د'];
+          optionsHtml = `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4">
+              ${q.options.map((opt, oIdx) => {
+                let btnStyle = 'bg-royalBlack/80 border-champagne/25 text-sandLight hover:border-champagne/70';
+                if (userAns) {
+                  if (oIdx === q.correctIndex) {
+                    btnStyle = 'bg-emerald-950/75 border-emerald-400 text-emerald-200';
+                  } else if (userAns.choice === oIdx && !userAns.isCorrect) {
+                    btnStyle = 'bg-rose-950/80 border-rose-400 text-rose-200';
+                  }
+                }
+                return `
+                  <button
+                    type="button"
+                    onclick="answerMcq(${q.id}, ${oIdx})"
+                    class="w-full text-right px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-bold transition flex items-center gap-2.5 ${btnStyle}"
+                  >
+                    <span class="w-6 h-6 rounded-lg bg-burgundyDeep/80 text-goldSoft border border-champagne/25 text-xs font-black flex items-center justify-center flex-shrink-0">
+                      ${letters[oIdx] || oIdx + 1}
+                    </span>
+                    <span>${opt}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          `;
+        }
+
+        const correctAnswerLabel =
+          q.type === 'tf'
+            ? (q.correctBool ? 'صح' : 'خطأ')
+            : `${['أ', 'ب', 'ج', 'د'][q.correctIndex]}) ${q.options[q.correctIndex]}`;
+
+        const explanationHtml = showExp
+          ? `
+            <div class="mt-4 p-4 rounded-2xl bg-burgundyDark/50 border border-champagne/30 space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-extrabold text-goldSoft">الحل والتعليل</span>
+                <span class="text-xs font-extrabold text-emerald-300">الإجابة الصحيحة: ${correctAnswerLabel}</span>
+              </div>
+              <p class="text-xs sm:text-sm text-sandLight leading-relaxed">${q.explanation}</p>
+            </div>
+          `
+          : '';
+
+        return `
+          <article
+            id="question-card-${q.id}"
+            class="luxury-card rounded-2xl p-5 sm:p-6 ${isActive ? 'ring-2 ring-champagne/65 border-champagne' : ''}"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-black px-3 py-1 rounded-lg bg-royalBlack text-goldSoft border border-champagne/30">
+                  سؤال رقم (${q.id})
+                </span>
+                ${typeBadge}
+                ${
+                  userAns
+                    ? userAns.isCorrect
+                      ? '<span class="text-xs font-extrabold text-emerald-400">إجابة صحيحة ✓</span>'
+                      : '<span class="text-xs font-extrabold text-rose-400">إجابة تحتاج مراجعة ✕</span>'
+                    : ''
+                }
+              </div>
+
+              <button
+                type="button"
+                onclick="toggleExplanation(${q.id})"
+                class="text-xs font-extrabold px-3 py-1.5 rounded-xl bg-burgundyDeep/80 hover:bg-burgundyAccent text-goldSoft border border-champagne/30 transition"
+              >
+                ${showExp ? 'إخفاء الحل والتعليل' : 'إظهار الحل والتعليل'}
+              </button>
+            </div>
+
+            <h3 class="text-base sm:text-lg font-extrabold text-sandLight mt-3.5 leading-relaxed">
+              ${q.question}
+            </h3>
+
+            ${optionsHtml}
+            ${explanationHtml}
+          </article>
+        `;
+      }).join('');
+
+      if (scrollToActive && activeQuestion) {
+        const cardEl = document.getElementById(`question-card-${activeQuestion.id}`);
+        if (cardEl) {
+          const y = cardEl.getBoundingClientRect().top + window.pageYOffset - 150;
+          window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+        }
+      }
+    }
+
+    /**
+     * إغلاق النافذة المنبثقة عند الضغط على Escape أو النقر على الخلفية الداكنة
+     */
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closeDetailModal();
+      }
+    });
+
+    document.getElementById('detailModal')?.addEventListener('click', (event) => {
+      if (event.target.id === 'detailModal') {
+        closeDetailModal();
+      }
+    });
+
+    /**
+     * تهيئة المنصة عند تحميل الصفحة
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      initSparkles();
+      renderSummariesGrid();
+      renderFocusGrid();
+      updateFilterButtonsUI();
+      populateQuickJumpSelect();
+      updateScoreBadges();
+      renderQuestionsList();
+    });
+  </script>
+</body>
+</html>
